@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
+import { Button } from '@/components/Button'
 import { HeroSection } from '@/components/HeroSection'
 import { ActivityCard } from '@/components/ActivityCard'
 import {

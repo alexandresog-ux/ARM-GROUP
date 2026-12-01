@@ -9,6 +9,7 @@ interface ButtonProps {
   className?: string
   onClick?: () => void
   arrow?: boolean
+  type?: 'button' | 'submit' | 'reset'
 }
 
 export function Button({
@@ -18,6 +19,7 @@ export function Button({
   className = '',
   onClick,
   arrow = false,
+  type = 'button',
 }: ButtonProps) {
   const base = 'rounded-btn font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none'
   const variants: Record<string, string> = {
@@ -41,7 +43,7 @@ export function Button({
         <button
           className={`${base} ${variants[variant]} ${className}`}
           onClick={onClick}
-          type="button"
+          type={type}
         >
           {children}
           {arrow && <ArrowRight className="w-4 h-4" />}
