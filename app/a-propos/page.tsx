@@ -1,13 +1,17 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Header } from '@/components/Header'
-import { Footer } from '@/components/Footer'
 import { Button } from '@/components/Button'
 import { Building2, Users, Target, Lightbulb, ShieldCheck, Handshake } from 'lucide-react'
 
+export const metadata: Metadata = {
+  title: 'À propos',
+  description: 'Découvrez l’identité, l’organisation et les fondations d’ARM GROUP.',
+  alternates: { canonical: '/a-propos' },
+}
+
 export default function APropos() {
   return (
-    <main>
-      <Header />
+    <>
       <section className="relative section-padding overflow-hidden">
         <div className="absolute inset-0 bg-[url('/images/arm-group-about-hero.webp')] bg-cover bg-center opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-r from-nuit via-nuit/80 to-transparent" />
@@ -20,7 +24,7 @@ export default function APropos() {
               NOTRE IDENTITÉ.<br />
               NOTRE ORGANISATION.
             </h1>
-            <p className="text-or/20 text-lg leading-relaxed mb-8 max-w-lg">
+            <p className="text-white/85 text-lg leading-relaxed mb-8 max-w-lg">
               ARM GROUP est une plateforme institutionnelle multisectorielle
               destinée à présenter le groupe, ses activités, son organisation,
               ses ambitions et ses possibilités de collaboration.
@@ -141,8 +145,6 @@ export default function APropos() {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </main>
+    </>
   )
 }

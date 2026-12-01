@@ -1,9 +1,10 @@
 import Link from 'next/link'
-import { Header } from '@/components/Header'
-import { Footer } from '@/components/Footer'
+import type { Metadata } from 'next'
 import { HeroSection } from '@/components/HeroSection'
 import { ActivityCard } from '@/components/ActivityCard'
 import { Button } from '@/components/Button'
+import { Reveal, StaggerGroup, StaggerItem } from '@/components/Reveal'
+import { getArticles } from '@/lib/content'
 import {
   Handshake,
   Lightbulb,
@@ -13,6 +14,10 @@ import {
   Building2,
   ArrowRight,
 } from 'lucide-react'
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+}
 
 const engagements = [
   {
@@ -44,13 +49,12 @@ const engagements = [
 
 export default function Home() {
   return (
-    <main>
-      <Header />
+    <>
       <HeroSection />
 
       {/* Section : Présentation du groupe */}
       <section className="bg-grisClair section-padding">
-        <div className="container-max">
+        <Reveal className="container-max">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="font-titres text-3xl font-bold text-nuit mb-4">
@@ -82,12 +86,12 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Section : Nos activités */}
       <section className="bg-white section-padding">
-        <div className="container-max">
+        <Reveal className="container-max">
           <div className="text-center mb-16">
             <h2 className="font-titres text-3xl font-bold text-nuit mb-4">
               TROIS ACTIVITÉS.<br />
@@ -98,68 +102,74 @@ export default function Home() {
               partageant la signature institutionnelle d’ARM GROUP.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            <ActivityCard
-              name="ARM EXPRESS"
-              tagline="Livraison rapide et fiable"
-              description="Logistique et livraison de colis avec un réseau de coursiers dédié et une application mobile."
-              image="/images/arm-express-card.webp"
-              href="/activites/arm-express"
-              accent="Logistique"
-            />
-            <ActivityCard
-              name="ARM HARVEST"
-              tagline="Négoce et valorisation agricole"
-              description="De la récolte à la valeur : négoce de céréales, approvisionnement et transformation agricole."
-              image="/images/arm-harvest-card.webp"
-              href="/activites/arm-harvest"
-              accent="Agriculture"
-            />
-            <ActivityCard
-              name="ARM ESTATE"
-              tagline="Immobilier et développement"
-              description="Concevoir demain : projets résidentiels, commerciaux et fonciers à fort potentiel."
-              image="/images/arm-estate-card.webp"
-              href="/activites/arm-estate"
-              accent="Immobilier"
-            />
-          </div>
-        </div>
+          <StaggerGroup className="grid md:grid-cols-3 gap-6">
+            <StaggerItem>
+              <ActivityCard
+                name="ARM EXPRESS"
+                tagline="Livraison rapide et fiable"
+                description="Logistique et livraison de colis avec un réseau de coursiers dédié et une application mobile."
+                image="/images/arm-express-card.webp"
+                href="/activites/arm-express"
+                accent="Logistique"
+              />
+            </StaggerItem>
+            <StaggerItem>
+              <ActivityCard
+                name="ARM HARVEST"
+                tagline="Négoce et valorisation agricole"
+                description="De la récolte à la valeur : négoce de céréales, approvisionnement et transformation agricole."
+                image="/images/arm-harvest-card.webp"
+                href="/activites/arm-harvest"
+                accent="Agriculture"
+              />
+            </StaggerItem>
+            <StaggerItem>
+              <ActivityCard
+                name="ARM ESTATE"
+                tagline="Immobilier et développement"
+                description="Concevoir demain : projets résidentiels, commerciaux et fonciers à fort potentiel."
+                image="/images/arm-estate-card.webp"
+                href="/activites/arm-estate"
+                accent="Immobilier"
+              />
+            </StaggerItem>
+          </StaggerGroup>
+        </Reveal>
       </section>
 
       {/* Section : Nos engagements */}
       <section className="bg-nuit section-padding text-white">
-        <div className="container-max">
+        <Reveal className="container-max">
           <div className="text-center mb-16">
             <h2 className="font-titres text-3xl font-bold mb-4">
               CE QUI NOUS RASSEMBLE.
             </h2>
-            <p className="text-or/40 text-lg">
+            <p className="text-white/70 text-lg">
               Cinq piliers qui guident chacune de nos décisions et actions.
             </p>
           </div>
-          <div className="grid md:grid-cols-5 gap-6">
+          <StaggerGroup className="grid md:grid-cols-5 gap-6">
             {engagements.map((e, i) => (
-              <div key={i} className="text-center p-4 border border-or/10 rounded-card hover:border-or/30 transition-colors group">
+              <StaggerItem key={i} className="text-center p-4 border border-or/10 rounded-card hover:border-or/30 transition-colors group">
                 <div className="w-12 h-12 bg-or/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-or group-hover:text-nuit transition-colors">
                   {e.icon}
                 </div>
-                <h3 className="font-bold text-nuit group-hover:text-or transition-colors text-sm font-titres">
+                <h3 className="font-bold text-white group-hover:text-or transition-colors text-sm font-titres">
                   {e.title}
                 </h3>
-                <p className="text-or/30 text-xs leading-relaxed mt-3">
+                <p className="text-white/70 text-xs leading-relaxed mt-3">
                   {e.desc}
                 </p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
-        </div>
+          </StaggerGroup>
+        </Reveal>
       </section>
 
       {/* Section : Notre vision */}
       <section className="bg-nuit section-padding relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('/images/arm-group-vision-banner.webp')] bg-cover bg-center opacity-40" />
-        <div className="container-max relative z-10">
+        <Reveal className="container-max relative z-10">
           <div className="max-w-2xl text-center">
             <span className="text-or font-bold text-xs uppercase tracking-widest block mb-4">
               NOTRE VISION
@@ -168,7 +178,7 @@ export default function Home() {
               PENSER AUJOURD’HUI.<br />
               CONSTRUIRE DEMAIN.
             </h2>
-            <p className="text-or/30 text-lg leading-relaxed mb-8">
+            <p className="text-white/70 text-lg leading-relaxed mb-8">
               ARM GROUP se projette au-delà du présent pour accompagner le
               développement des territoires et des entreprises, avec une
               ambition internationale et une identité africaine contemporaine.
@@ -179,12 +189,12 @@ export default function Home() {
               </Button>
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Section : Partenariats */}
       <section className="bg-grisClair section-padding">
-        <div className="container-max text-center">
+        <Reveal className="container-max text-center">
           <h2 className="font-titres text-3xl font-bold text-nuit mb-4">
             CONSTRUISONS ENSEMBLE DE NOUVELLES OPPORTUNITÉS.
           </h2>
@@ -200,12 +210,12 @@ export default function Home() {
               Nous contacter
             </Button>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Section : Actualités */}
       <section className="bg-white section-padding">
-        <div className="container-max">
+        <Reveal className="container-max">
           <div className="flex justify-between items-end mb-8">
             <div>
               <h2 className="font-titres text-3xl font-bold text-nuit mb-2">
@@ -217,50 +227,28 @@ export default function Home() {
               Voir toutes les actualités →
             </Link>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                title: 'Nouveau partenariat stratégique',
-                cat: 'ARM GROUP',
-                date: '15 mars 2024',
-                excerpt: 'ARM GROUP signe un accord de collaboration avec un acteur logistique régional.',
-                img: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=800&auto=format&fit=crop',
-              },
-              {
-                title: 'Lancement ARM HARVEST',
-                cat: 'ARM HARVEST',
-                date: '10 février 2024',
-                excerpt: 'Ouverture du premier centre de négoce de céréales dans la région.',
-                img: 'https://images.unsplash.com/photo-1625246213410-1829807f83b2?q=80&w=800&auto=format&fit=crop',
-              },
-              {
-                title: 'Projet immobilier 2024',
-                cat: 'ARM ESTATE',
-                date: '5 janvier 2024',
-                excerpt: 'Nouveau programme résidentiel à fort rendement locatif.',
-                img: 'https://images.unsplash.com/photo-1600596542815-4ad49c73205c?q=80&w=800&auto=format&fit=crop',
-              },
-            ].map((a) => (
-              <article key={a.title} className="border border-or/10 rounded-card overflow-hidden hover:border-or/30 transition-colors">
-                <div className="h-40 overflow-hidden">
-                  <img src={a.img} alt={a.title} className="w-full h-full object-cover" loading="lazy" />
-                </div>
-                <div className="p-4">
-                  <span className="text-or text-xs font-bold uppercase tracking-widest block mb-1">{a.cat}</span>
-                  <span className="text-grisTexte text-xs mb-2 block">{a.date}</span>
-                  <h3 className="font-titres text-base font-bold text-nuit mb-2">{a.title}</h3>
-                  <p className="text-grisTexte text-sm mb-4">{a.excerpt}</p>
-                  <Link href="/actualites" className="text-or text-xs font-semibold flex items-center gap-1">
-                    Lire la suite <ArrowRight className="w-3 h-3" />
-                  </Link>
-                </div>
-              </article>
+          <StaggerGroup className="grid md:grid-cols-3 gap-6">
+            {getArticles(3).map((a) => (
+              <StaggerItem key={a.slug}>
+                <article className="border border-or/10 rounded-card overflow-hidden hover:border-or/30 transition-colors h-full flex flex-col">
+                  <div className="h-40 overflow-hidden">
+                    <img src={a.image} alt={a.title} className="w-full h-full object-cover" loading="lazy" />
+                  </div>
+                  <div className="p-4 flex-1 flex flex-col">
+                    <span className="text-or text-xs font-bold uppercase tracking-widest block mb-1">{a.category}</span>
+                    <span className="text-grisTexte text-xs mb-2 block">{a.date}</span>
+                    <h3 className="font-titres text-base font-bold text-nuit mb-2">{a.title}</h3>
+                    <p className="text-grisTexte text-sm mb-4 flex-1">{a.excerpt}</p>
+                    <Link href={`/actualites/${a.slug}`} className="text-or text-xs font-semibold flex items-center gap-1">
+                      Lire la suite <ArrowRight className="w-3 h-3" />
+                    </Link>
+                  </div>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
-        </div>
+          </StaggerGroup>
+        </Reveal>
       </section>
-
-      <Footer />
-    </main>
+    </>
   )
 }

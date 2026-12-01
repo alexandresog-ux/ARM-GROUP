@@ -2,19 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap');
-
 html {
   scroll-behavior: smooth;
 }
 
 body {
   @apply bg-blanc text-grisFonce antialiased;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-inter), sans-serif;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-manrope), sans-serif;
 }
 
 .bg-nuit {
@@ -53,7 +51,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-secondary {
-  @apply bg-transparent border border-or text-nuit font-semibold px-6 py-3 rounded-btn transition-all duration-200 hover:bg-or hover:text-nuit focus:outline-none focus:ring-2 focus-ring-orLumineux focus:ring-offset-2 active:scale-[0.98];
+  @apply bg-transparent border border-or text-nuit font-semibold px-6 py-3 rounded-btn transition-all duration-200 hover:bg-or hover:text-nuit focus:outline-none focus:ring-2 focus:ring-orLumineux focus:ring-offset-2 active:scale-[0.98];
 }
 
 .btn-text {
@@ -77,4 +75,17 @@ h1, h2, h3, h4, h5, h6 {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

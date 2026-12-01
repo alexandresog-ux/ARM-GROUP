@@ -1,13 +1,17 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Header } from '@/components/Header'
-import { Footer } from '@/components/Footer'
 import { Button } from '@/components/Button'
 import { Globe2, Users, Target, Lightbulb, ShieldCheck, Handshake } from 'lucide-react'
 
+export const metadata: Metadata = {
+  title: 'Notre vision',
+  description: 'Penser aujourd’hui, construire demain : la vision entrepreneuriale et les ambitions d’ARM GROUP.',
+  alternates: { canonical: '/notre-vision' },
+}
+
 export default function NotreVision() {
   return (
-    <main>
-      <Header />
+    <>
       <section className="bg-nuit section-padding relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('/images/arm-group-vision-banner.webp')] bg-cover bg-center opacity-40" />
         <div className="container-max relative z-10">
@@ -19,7 +23,7 @@ export default function NotreVision() {
               PENSER AUJOURD’HUI.<br />
               CONSTRUIRE DEMAIN.
             </h1>
-            <p className="text-or/30 text-lg leading-relaxed mb-10 max-w-lg mx-auto">
+            <p className="text-white/85 text-lg leading-relaxed mb-10 max-w-lg mx-auto">
               Approfondir la philosophie et les ambitions d’ARM GROUP à travers
               une vision entrepreneuriale tournée vers l’avenir.
             </p>
@@ -89,8 +93,6 @@ export default function NotreVision() {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </main>
+    </>
   )
 }

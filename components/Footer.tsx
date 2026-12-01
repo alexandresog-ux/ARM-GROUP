@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Mail, Phone, MapPin } from 'lucide-react'
+import { siteSettings } from '@/lib/content'
 
 function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -54,19 +55,19 @@ export function Footer() {
               </div>
               <span className="font-bold text-sm tracking-wider">GROUP</span>
             </div>
-            <p className="text-or/50 text-sm leading-relaxed max-w-xs">
+            <p className="text-white/70 text-sm leading-relaxed max-w-xs">
               ARM GROUP développe des activités entrepreneuriales dans des secteurs
               stratégiques, avec une vision tournée vers l'innovation, la croissance
               et la création de valeur durable.
             </p>
             <div className="flex gap-4 mt-6">
-              <a href="#" aria-label="LinkedIn" className="text-or/60 hover:text-or transition-colors">
+              <a href="#" aria-label="LinkedIn" className="text-white/70 hover:text-or transition-colors">
                 <LinkedinIcon className="w-5 h-5" />
               </a>
-              <a href="#" aria-label="X" className="text-or/60 hover:text-or transition-colors">
+              <a href="#" aria-label="X" className="text-white/70 hover:text-or transition-colors">
                 <TwitterIcon className="w-5 h-5" />
               </a>
-              <a href="#" aria-label="Instagram" className="text-or/60 hover:text-or transition-colors">
+              <a href="#" aria-label="Instagram" className="text-white/70 hover:text-or transition-colors">
                 <InstagramIcon className="w-5 h-5" />
               </a>
             </div>
@@ -76,7 +77,7 @@ export function Footer() {
             <h4 className="text-or font-bold text-sm uppercase tracking-widest mb-4">
               Navigation
             </h4>
-            <ul className="space-y-2 text-or/70 text-sm">
+            <ul className="space-y-2 text-white/80 text-sm">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
@@ -94,7 +95,7 @@ export function Footer() {
             <h4 className="text-or font-bold text-sm uppercase tracking-widest mb-4">
               Activités
             </h4>
-            <ul className="space-y-2 text-or/70 text-sm">
+            <ul className="space-y-2 text-white/80 text-sm">
               {ACTIVITES.map((a) => (
                 <li key={a.label}>
                   <Link
@@ -112,29 +113,35 @@ export function Footer() {
             <h4 className="text-or font-bold text-sm uppercase tracking-widest mb-4">
               Contact
             </h4>
-            <ul className="space-y-3 text-or/70 text-sm">
+            <ul className="space-y-3 text-white/80 text-sm">
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 mt-0.5 text-or" />
-                <span className="text-sm leading-tight">Dakar, Sénégal</span>
+                <span className="text-sm leading-tight">{siteSettings.address}</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-or" />
-                <a href="tel:+221" className="text-sm hover:text-or transition-colors">
-                  +221 33 000 00 00
+                <a
+                  href={`tel:${siteSettings.phone.replace(/[^+\d]/g, '')}`}
+                  className="text-sm hover:text-or transition-colors"
+                >
+                  {siteSettings.phone}
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-or" />
-                <a href="mailto:contact@armgroup.com" className="text-sm hover:text-or transition-colors">
-                  contact@armgroup.com
+                <a
+                  href={`mailto:${siteSettings.email}`}
+                  className="text-sm hover:text-or transition-colors"
+                >
+                  {siteSettings.email}
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-or/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-or/40">
-          <div className="flex gap-6 text-or/50">
+        <div className="border-t border-or/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/50">
+          <div className="flex gap-6 text-white/60">
             <Link href="/mentions-legales" className="hover:text-or transition-colors">
               Mentions légales
             </Link>

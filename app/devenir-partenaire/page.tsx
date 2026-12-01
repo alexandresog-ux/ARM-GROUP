@@ -1,13 +1,17 @@
-import Link from 'next/link'
-import { Header } from '@/components/Header'
-import { Footer } from '@/components/Footer'
+import type { Metadata } from 'next'
 import { Button } from '@/components/Button'
+import { InquiryForm } from '@/components/InquiryForm'
 import { Handshake, Building2, Users, Target } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'Devenir partenaire',
+  description: 'Construisons ensemble de nouvelles opportunités : partenariats, investissements et collaborations avec ARM GROUP.',
+  alternates: { canonical: '/devenir-partenaire' },
+}
 
 export default function DevenirPartenaire() {
   return (
-    <main>
-      <Header />
+    <>
       <section className="relative section-padding overflow-hidden">
         <div className="absolute inset-0 bg-[url('/images/arm-group-vision-banner.webp')] bg-cover bg-center opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-r from-nuit via-nuit/80 to-transparent" />
@@ -20,7 +24,7 @@ export default function DevenirPartenaire() {
               CONSTRUISONS ENSEMBLE<br />
               DE NOUVELLES OPPORTUNITÉS.
             </h1>
-            <p className="text-or/20 text-lg leading-relaxed mb-10 max-w-lg">
+            <p className="text-white/85 text-lg leading-relaxed mb-10 max-w-lg">
               ARM GROUP est ouvert aux collaborations et aux partenariats
               permettant de développer ses activités dans tous ses secteurs.
             </p>
@@ -90,20 +94,42 @@ export default function DevenirPartenaire() {
               <h3 className="font-titres text-2xl font-bold mb-6">
                 PROPOSER UN PARTENARIAT
               </h3>
-              <p className="text-or/30 text-sm mb-6">
+              <p className="text-white/70 text-sm mb-6">
                 Remplissez le formulaire de partenariat. Nous vous contacterons
                 dans les plus brefs délais.
               </p>
-              <Button variant="primary" href="/contact" arrow className="w-full">
+              <Button variant="primary" href="#formulaire-partenariat" arrow className="w-full">
                 Accéder au formulaire
               </Button>
               <div className="mt-6 pt-6 border-t border-or/20">
-                <p className="text-or/50 text-xs font-bold mb-2">
+                <p className="text-or text-xs font-bold mb-2">
                   CONTACT DIRECT
                 </p>
                 <p className="text-sm">partenariat@armgroup.com</p>
               </div>
             </div>
+          </div>
+
+          <div
+            id="formulaire-partenariat"
+            className="scroll-mt-24 mt-16 pt-16 border-t border-or/10 grid lg:grid-cols-2 gap-12"
+          >
+            <div>
+              <h3 className="font-titres text-2xl font-bold text-nuit mb-4">
+                FORMULAIRE DE PARTENARIAT
+              </h3>
+              <p className="text-grisTexte text-sm leading-relaxed mb-4">
+                Présentez votre organisation, le domaine de collaboration
+                envisagé et votre projet. Notre équipe étudie chaque demande avec
+                attention.
+              </p>
+              <p className="text-grisTexte text-sm leading-relaxed">
+                Les informations transmises sont utilisées uniquement pour
+                répondre à votre demande, conformément à notre politique de
+                confidentialité.
+              </p>
+            </div>
+            <InquiryForm variant="partenariat" />
           </div>
 
           <div className="mt-16 p-8 bg-or/5 rounded-card border border-or/20 text-center">
@@ -116,8 +142,6 @@ export default function DevenirPartenaire() {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </main>
+    </>
   )
 }

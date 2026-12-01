@@ -1,18 +1,39 @@
-import Link from 'next/link'
-import { Header } from '@/components/Header'
-import { Footer } from '@/components/Footer'
+import type { Metadata } from 'next'
 import { Button } from '@/components/Button'
+import { Breadcrumb } from '@/components/Breadcrumb'
+import { JsonLd } from '@/components/JsonLd'
+import { breadcrumbSchema } from '@/lib/structured-data'
 import { Building, House, HardHat, Map } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'ARM ESTATE — Concevoir demain',
+  description: 'ARM ESTATE : projets immobiliers résidentiels, commerciaux et fonciers à fort potentiel.',
+  alternates: { canonical: '/activites/arm-estate' },
+}
 
 export default function ArmEstate() {
   return (
-    <main>
-      <Header />
+    <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Accueil', path: '/' },
+          { name: 'Nos activités', path: '/activites' },
+          { name: 'ARM ESTATE', path: '/activites/arm-estate' },
+        ])}
+      />
       <section className="relative section-padding overflow-hidden">
         <div className="absolute inset-0 bg-[url('/images/arm-estate-card.webp')] bg-cover bg-center opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-r from-nuit via-nuit/80 to-transparent" />
         <div className="container-max relative z-10">
           <div className="max-w-2xl">
+            <Breadcrumb
+              light
+              items={[
+                { label: 'Accueil', href: '/' },
+                { label: 'Nos activités', href: '/activites' },
+                { label: 'ARM ESTATE' },
+              ]}
+            />
             <span className="text-orLumineux font-bold text-xs uppercase tracking-widest block mb-4">
               ARM ESTATE
             </span>
@@ -20,7 +41,7 @@ export default function ArmEstate() {
               CONCEVOIR<br />
               DEMAIN.
             </h1>
-            <p className="text-or/20 text-lg leading-relaxed mb-8 max-w-lg">
+            <p className="text-white/85 text-lg leading-relaxed mb-8 max-w-lg">
               ARM ESTATE développe des projets résidentiels, commerciaux et
               fonciers à fort potentiel, avec une approche qualité et un
               accompagnement personnalisé.
@@ -86,15 +107,13 @@ export default function ArmEstate() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-nuit/90 via-nuit/40 to-transparent flex flex-col justify-end p-6">
                   <h4 className="font-bold text-white text-lg mb-1">{item.title}</h4>
-                  <p className="text-or/30 text-sm">{item.desc}</p>
+                  <p className="text-white/75 text-sm">{item.desc}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
       </section>
-
-      <Footer />
-    </main>
+    </>
   )
 }

@@ -20,8 +20,8 @@ const config: Config = {
         blanc: '#FFFFFF',
       },
       fontFamily: {
-        titres: ['"Manrope"', 'sans-serif'],
-        corps: ['"Inter"', 'sans-serif'],
+        titres: ['var(--font-manrope)', 'sans-serif'],
+        corps: ['var(--font-inter)', 'sans-serif'],
       },
       borderRadius: {
         card: '12px',

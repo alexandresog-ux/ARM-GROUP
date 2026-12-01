@@ -9,11 +9,12 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.84.0",
     "next": "15.5.29",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "framer-motion": "^14.14.0",
-    "lucide-react": "^1.84.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",

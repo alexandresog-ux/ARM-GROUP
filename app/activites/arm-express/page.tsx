@@ -1,18 +1,39 @@
-import Link from 'next/link'
-import { Header } from '@/components/Header'
-import { Footer } from '@/components/Footer'
+import type { Metadata } from 'next'
 import { Button } from '@/components/Button'
+import { Breadcrumb } from '@/components/Breadcrumb'
+import { JsonLd } from '@/components/JsonLd'
+import { breadcrumbSchema } from '@/lib/structured-data'
 import { Truck, Package, MapPin, Smartphone, QrCode } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'ARM EXPRESS — Livraison rapide et fiable',
+  description: 'ARM EXPRESS : livraison de colis, suivi en temps réel et réseau de coursiers dédié.',
+  alternates: { canonical: '/activites/arm-express' },
+}
+
+const breadcrumbItems = [
+  { name: 'Accueil', path: '/' },
+  { name: 'Nos activités', path: '/activites' },
+  { name: 'ARM EXPRESS', path: '/activites/arm-express' },
+]
 
 export default function ArmExpress() {
   return (
-    <main>
-      <Header />
+    <>
+      <JsonLd data={breadcrumbSchema(breadcrumbItems)} />
       <section className="relative section-padding overflow-hidden">
         <div className="absolute inset-0 bg-[url('/images/arm-express-card.webp')] bg-cover bg-center opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-r from-nuit via-nuit/80 to-transparent" />
         <div className="container-max relative z-10">
           <div className="max-w-2xl">
+            <Breadcrumb
+              light
+              items={[
+                { label: 'Accueil', href: '/' },
+                { label: 'Nos activités', href: '/activites' },
+                { label: 'ARM EXPRESS' },
+              ]}
+            />
             <span className="text-orLumineux font-bold text-xs uppercase tracking-widest block mb-4">
               ARM EXPRESS
             </span>
@@ -21,7 +42,7 @@ export default function ArmExpress() {
               NOTRE RÉSEAU.<br />
               VOTRE TRANQUILLITÉ.
             </h1>
-            <p className="text-or/20 text-lg leading-relaxed mb-8 max-w-lg">
+            <p className="text-white/85 text-lg leading-relaxed mb-8 max-w-lg">
               ARM EXPRESS assure une livraison rapide et fiable grâce à un
               réseau de coursiers dédiés, une application mobile de suivi et
               une couverture géographique étendue.
@@ -80,7 +101,7 @@ export default function ArmExpress() {
                 VOTRE LIVRAISON,<br />
                 EN QUELQUES CLICS.
               </h2>
-              <p className="text-or/30 text-lg mb-6">
+              <p className="text-white/70 text-lg mb-6">
                 Téléchargez l’application ARM EXPRESS pour suivre vos livraisons
                 en temps réel et gérer vos envois simplement.
               </p>
@@ -88,9 +109,9 @@ export default function ArmExpress() {
                 <Button variant="primary" href="#" className="w-full sm:w-auto">
                   Télécharger sur Android
                 </Button>
-                <div className="flex items-center gap-4 text-or/60">
+                <div className="flex items-center gap-4 text-white/70">
                   <QrCode className="w-10 h-10" />
-                  <span className="text-xs text-or/40">Scannez pour télécharger</span>
+                  <span className="text-xs text-white/60">Scannez pour télécharger</span>
                 </div>
               </div>
             </div>
@@ -122,8 +143,6 @@ export default function ArmExpress() {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </main>
+    </>
   )
 }
