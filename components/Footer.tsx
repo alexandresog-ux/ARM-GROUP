@@ -1,5 +1,31 @@
 import Link from 'next/link'
-import { Mail, Phone, MapPin, Instagram, Linkedin, Twitter } from 'lucide-react'
+import { Mail, Phone, MapPin } from 'lucide-react'
+
+function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z" />
+    </svg>
+  )
+}
+
+function TwitterIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.23l-4.88-6.38L6.5 22H3.4l7.24-8.28L2.8 2h6.39l4.41 5.83L18.9 2zm-1.09 18.13h1.72L7.29 3.77H5.44l12.37 16.36z" />
+    </svg>
+  )
+}
+
+function InstagramIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  )
+}
 
 const FOOTER_LINKS = [
   { label: 'Accueil', href: '/' },
@@ -34,14 +60,14 @@ export function Footer() {
               et la création de valeur durable.
             </p>
             <div className="flex gap-4 mt-6">
-              <a href="#" className="text-or/60 hover:text-or transition-colors">
-                <Linkedin className="w-5 h-5" />
+              <a href="#" aria-label="LinkedIn" className="text-or/60 hover:text-or transition-colors">
+                <LinkedinIcon className="w-5 h-5" />
               </a>
-              <a href="#" className="text-or/60 hover:text-or transition-colors">
-                <Twitter className="w-5 h-5" />
+              <a href="#" aria-label="X" className="text-or/60 hover:text-or transition-colors">
+                <TwitterIcon className="w-5 h-5" />
               </a>
-              <a href="#" className="text-or/60 hover:text-or transition-colors">
-                <Instagram className="w-5 h-5" />
+              <a href="#" aria-label="Instagram" className="text-or/60 hover:text-or transition-colors">
+                <InstagramIcon className="w-5 h-5" />
               </a>
             </div>
           </div>
