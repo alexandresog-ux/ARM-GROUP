@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-blanc text-grisFonce antialiased;
+  font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', sans-serif;
+}
+
+.bg-nuit {
+  background-color: #101C35;
+}
+.bg-profond {
+  background-color: #172B4D;
+}
+.bg-or {
+  background-color: #C5A15A;
+}
+.bg-orLumineux {
+  background-color: #E5BD70;
+}
+.bg-bleuLumineux {
+  background-color: #3977C8;
+}
+.bg-grisClair {
+  background-color: #F4F6FA;
+}
+.text-nuit {
+  color: #101C35;
+}
+.text-or {
+  color: #C5A15A;
+}
+.text-grisTexte {
+  color: #667085;
+}
+.border-or {
+  border-color: #C5A15A;
+}
+
+.btn-primary {
+  @apply bg-or text-nuit font-semibold px-6 py-3 rounded-btn transition-all duration-200 hover:bg-orLumineux hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-orLumineux focus:ring-offset-2 active:scale-[0.98];
+}
+
+.btn-secondary {
+  @apply bg-transparent border border-or text-nuit font-semibold px-6 py-3 rounded-btn transition-all duration-200 hover:bg-or hover:text-nuit focus:outline-none focus:ring-2 focus-ring-orLumineux focus:ring-offset-2 active:scale-[0.98];
+}
+
+.btn-text {
+  @apply text-bleuLumineux font-semibold flex items-center gap-1 transition-colors duration-200 hover:underline focus:outline-none focus:ring-2 focus:ring-bleuLumineux rounded;
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+}
+
+.section-padding {
+  @apply py-16 px-4 md:py-24 md:px-8;
+}
+
+.container-max {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.text-gradient {
+  background: linear-gradient(to right, #101C35, #C5A15A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

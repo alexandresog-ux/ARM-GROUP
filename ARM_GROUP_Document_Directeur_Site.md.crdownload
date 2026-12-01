@@ -1,0 +1,1029 @@
+# ARM GROUP
+## DOCUMENT DIRECTEUR DE CONCEPTION DU SITE INSTITUTIONNEL
+
+**Version 1.0 | Spécifications UX/UI, fonctionnelles et graphiques**
+
+**Signature institutionnelle :** ALLIANCE • RÉSEAU • MOBILITÉ
+
+**Baseline :** BUILDING TOMORROW.
+
+---
+
+# 1. VISION GÉNÉRALE DU PROJET
+
+## 1.1. Nature du produit
+
+Le site officiel ARM GROUP est une plateforme institutionnelle multisectorielle destinée à présenter le groupe, ses activités, son organisation, ses ambitions et ses possibilités de collaboration.
+
+Il ne doit pas être conçu comme un simple site vitrine classique.
+
+Il doit constituer une véritable plateforme de présentation institutionnelle, de communication, de visibilité et de développement des relations professionnelles.
+
+## 1.2. Objectifs de l'expérience
+
+À son arrivée, le visiteur doit pouvoir :
+
+- Comprendre immédiatement ce qu'est ARM GROUP.
+- Identifier ses trois activités.
+- Explorer chaque activité indépendamment.
+- Comprendre la complémentarité des différentes marques.
+- Découvrir la vision du groupe.
+- Accéder aux actualités.
+- Prendre contact avec l'organisation.
+- Proposer un partenariat.
+- Découvrir les solutions commerciales proposées par les activités.
+
+## 1.3. Public cible
+
+- Investisseurs potentiels.
+- Partenaires stratégiques.
+- Entreprises.
+- Fournisseurs.
+- Institutions.
+- Clients.
+- Collaborateurs potentiels.
+- Grand public.
+
+---
+
+# 2. ARCHITECTURE GÉNÉRALE
+
+## 2.1. Arborescence
+
+### Niveau 1 : Pages institutionnelles
+
+1. Accueil
+2. À propos
+3. Nos activités
+4. Notre vision
+5. Actualités
+6. Contact
+
+### Niveau 2 : Pages commerciales des activités
+
+- ARM EXPRESS
+- ARM HARVEST
+- ARM ESTATE
+
+### Niveau 3 : Pages complémentaires
+
+- Détail d'une actualité.
+- Formulaire de partenariat.
+- Confirmation de contact.
+- Mentions légales.
+- Politique de confidentialité.
+- Page 404 personnalisée.
+
+## 2.2. Architecture des URL
+
+- `/`
+- `/a-propos`
+- `/activites`
+- `/activites/arm-express`
+- `/activites/arm-harvest`
+- `/activites/arm-estate`
+- `/notre-vision`
+- `/actualites`
+- `/actualites/[slug]`
+- `/contact`
+- `/devenir-partenaire`
+- `/mentions-legales`
+- `/confidentialite`
+
+---
+
+# 3. DESIGN SYSTEM INSTITUTIONNEL
+
+## 3.1. Direction artistique
+
+Le site doit adopter une identité Corporate International Premium.
+
+Les caractéristiques visuelles recherchées :
+
+- Élégance institutionnelle.
+- Modernité.
+- Dynamisme.
+- Professionnalisme.
+- Technologie.
+- Ambition internationale.
+- Identité africaine contemporaine.
+
+Le résultat doit être visuellement vivant, avec des couleurs franches, lumineuses et contrastées.
+
+**Interdiction d'un rendu peinture, crayonné, aquarelle ou illustration artisanale.**
+
+Privilégier les photographies réalistes, les dégradés numériques maîtrisés, les surfaces nettes et les compositions graphiques précises.
+
+## 3.2. Palette officielle
+
+### Couleurs principales
+
+| Couleur | Code | Utilisation |
+|---|---|---|
+| Bleu nuit | #101C35 | Fonds institutionnels |
+| Bleu profond | #172B4D | Sections secondaires |
+| Or | #C5A15A | Accents et détails |
+| Blanc | #FFFFFF | Fonds et textes |
+| Gris clair | #F4F6FA | Sections neutres |
+
+### Couleurs complémentaires
+
+| Couleur | Code | Utilisation |
+|---|---|---|
+| Or lumineux | #E5BD70 | CTA et surbrillances |
+| Bleu lumineux | #3977C8 | Éléments interactifs |
+| Gris texte | #667085 | Paragraphes |
+| Gris foncé | #263247 | Texte sur fond clair |
+
+L'or doit être utilisé avec élégance. Il ne doit pas envahir l'interface.
+
+## 3.3. Typographies
+
+**Titres : Manrope**
+
+- ExtraBold pour les titres principaux.
+- Bold pour les titres de sections.
+- Semibold pour les sous-titres.
+
+**Corps : Inter**
+
+- Regular pour les paragraphes.
+- Medium pour les textes importants.
+- Semibold pour les boutons et éléments interactifs.
+
+## 3.4. Système de formes
+
+- Cartes : coins arrondis de 12 à 20 px.
+- Boutons : coins arrondis de 8 à 12 px.
+- Conteneurs : bordures fines et discrètes.
+- Séparateurs : lignes grises ou dorées.
+- Ombres : douces, naturelles et peu prononcées.
+
+Éviter les accumulations de bordures, les effets 3D excessifs et les ombres artificielles.
+
+---
+
+# 4. ICONOGRAPHIE ET ÉLÉMENTS GRAPHIQUES
+
+## 4.1. Bibliothèque d'icônes
+
+Utiliser une bibliothèque homogène, par exemple Lucide Icons.
+
+Style recommandé :
+
+- Icônes vectorielles SVG.
+- Épaisseur de trait cohérente.
+- Formes simples.
+- Géométrie propre.
+- Couleurs adaptées aux fonds.
+- Animations légères au survol.
+
+## 4.2. Catégories d'icônes
+
+### Institutionnel
+
+- Building-2 : groupe et organisation.
+- Handshake : partenariat.
+- Globe-2 : ambition internationale.
+- Users : communauté.
+- Target : vision et objectifs.
+- Lightbulb : innovation.
+- Shield-check : confiance.
+
+### Logistique
+
+- Bike : livraison.
+- Package : colis.
+- Map-pin : localisation.
+- Navigation : itinéraire.
+- Smartphone : application.
+- Truck : transport.
+
+### Agriculture
+
+- Wheat : céréales.
+- Sprout : agriculture.
+- Warehouse : stockage.
+- Factory : transformation.
+- Recycle : valorisation des déchets.
+
+### Immobilier
+
+- Building : immobilier.
+- House : habitat.
+- Landmark : infrastructures.
+- Hard-hat : construction.
+- Map : foncier.
+
+### Communication
+
+- Mail : email.
+- Phone : téléphone.
+- Calendar : événements.
+- Newspaper : actualités.
+- Arrow-up-right : navigation externe.
+
+Ne jamais utiliser plusieurs familles d'icônes visuellement incompatibles.
+
+---
+
+# 5. COMPORTEMENT GLOBAL DU SITE
+
+## 5.1. Header principal
+
+Le header est commun à toutes les pages.
+
+### Version desktop
+
+À gauche :
+- Logo ARM GROUP.
+- Signature ALLIANCE • RÉSEAU • MOBILITÉ.
+
+Au centre :
+- Accueil.
+- À propos.
+- Nos activités.
+- Notre vision.
+- Actualités.
+- Contact.
+
+À droite :
+- Bouton DEVENIR PARTENAIRE.
+
+### Comportement au scrolling
+
+Au chargement :
+- Header transparent ou bleu nuit selon le contraste du Hero.
+- Logo clairement visible.
+- Navigation lumineuse.
+
+Après défilement :
+- Header bleu nuit opaque.
+- Léger effet de backdrop blur.
+- Ombre très discrète.
+- Hauteur légèrement réduite.
+- Navigation toujours accessible.
+
+Le header doit rester sticky en haut de l'écran.
+
+### Menu Nos activités
+
+Au survol ou au clic, afficher un menu déroulant contenant :
+
+- ARM EXPRESS.
+- ARM HARVEST.
+- ARM ESTATE.
+
+Chaque élément possède :
+- Son logo.
+- Une courte description.
+- Une icône métier.
+- Un lien vers sa page.
+
+## 5.2. Navigation mobile
+
+- Logo ARM GROUP.
+- Bouton hamburger.
+- Menu plein écran ou panneau latéral.
+- Liens disposés verticalement.
+- Accès rapide aux trois activités.
+- Bouton Devenir partenaire.
+
+Le menu se ferme après sélection d'une destination ou activation de son bouton de fermeture.
+
+## 5.3. Boutons
+
+Trois catégories principales :
+
+**Bouton primaire**
+- Fond or.
+- Texte bleu nuit.
+- Contraste élevé.
+- Animation de survol légère.
+
+**Bouton secondaire**
+- Fond transparent.
+- Bordure dorée ou bleu nuit.
+- Texte adapté au fond.
+
+**Bouton texte**
+- Aucun fond.
+- Icône flèche.
+- Soulignement ou changement de couleur au survol.
+
+Tous les boutons doivent présenter un état normal, hover, focus, actif et désactivé lorsque pertinent.
+
+---
+
+# 6. SPÉCIFICATIONS ÉCRAN PAR ÉCRAN
+
+# ÉCRAN 01 : ACCUEIL
+
+## Section 1 : Hero principal
+
+**Objectif :** présenter immédiatement la dimension institutionnelle et l'ambition d'ARM GROUP.
+
+### Composition
+
+- Grande zone panoramique.
+- Fond photographique architectural et urbain.
+- Équipe de professionnels africains dans un environnement corporate.
+- Superposition d'un dégradé bleu nuit pour préserver la lisibilité.
+- Logo ARM GROUP.
+- Texte principal.
+- Boutons d'action.
+
+### Texte
+
+Titre :
+
+« CONSTRUIRE DES OPPORTUNITÉS. DÉVELOPPER DES SOLUTIONS. CRÉER DE LA VALEUR. »
+
+Description :
+
+« ARM GROUP développe des activités entrepreneuriales dans des secteurs stratégiques, avec une vision tournée vers l'innovation, la croissance et la création de valeur durable. »
+
+Signature secondaire :
+
+« UNE VISION • TROIS ACTIVITÉS • UN MÊME ENGAGEMENT. »
+
+Signature institutionnelle :
+
+« ALLIANCE • RÉSEAU • MOBILITÉ. »
+
+Boutons :
+- Découvrir le groupe.
+- Explorer nos activités.
+
+### Comportement
+
+- Apparition progressive du titre.
+- Animation légère du fond.
+- Entrée séquencée des boutons.
+- Aucun effet de mouvement agressif.
+- Hauteur desktop adaptée à la première vue, sans masquer les éléments importants.
+
+## Section 2 : Présentation du groupe
+
+Titre :
+
+« UNE VISION COMMUNE. DES ACTIVITÉS COMPLÉMENTAIRES. »
+
+Description institutionnelle présentant ARM GROUP et ses trois pôles.
+
+Composition :
+- Texte à gauche.
+- Visuel corporate à droite.
+- Bouton En savoir plus.
+
+Animation :
+- Apparition au scroll.
+- Décalage léger entre texte et image.
+
+## Section 3 : Nos activités
+
+Titre :
+
+« TROIS ACTIVITÉS. UNE MÊME AMBITION. »
+
+Présenter trois grandes cartes.
+
+### Carte ARM EXPRESS
+
+- Logo officiel original.
+- Visuel logistique.
+- Livraison et logistique.
+- Description.
+- Bouton Découvrir ARM EXPRESS.
+
+### Carte ARM HARVEST
+
+- Identité ARM HARVEST.
+- Visuel agricole.
+- Négoce de céréales et valorisation agricole.
+- Description.
+- Bouton Découvrir ARM HARVEST.
+
+### Carte ARM ESTATE
+
+- Identité ARM ESTATE.
+- Visuel immobilier.
+- Immobilier et développement.
+- Description.
+- Bouton Découvrir ARM ESTATE.
+
+Comportement :
+- Cartes de même hauteur.
+- Images avec cadrage cohérent.
+- Hover avec léger zoom photographique.
+- Flèche de navigation animée.
+- Cartes entièrement accessibles au clavier.
+
+## Section 4 : Nos engagements
+
+Titre :
+
+« CE QUI NOUS RASSEMBLE. »
+
+Présenter cinq piliers :
+
+1. Partenariat.
+2. Innovation.
+3. Excellence.
+4. Développement durable.
+5. Création de valeur.
+
+Chaque pilier comprend :
+- Icône vectorielle.
+- Titre.
+- Description courte.
+
+Animation :
+- Apparition progressive des éléments.
+- Changement subtil de couleur au survol.
+
+## Section 5 : Notre vision
+
+Titre :
+
+« PENSER AUJOURD'HUI. CONSTRUIRE DEMAIN. »
+
+Présentation de la vision du groupe.
+
+Composition :
+- Grand fond bleu nuit.
+- Texte blanc.
+- Accents dorés.
+- Visuel architectural ou économique.
+- Bouton Découvrir notre vision.
+
+## Section 6 : Partenariats
+
+Titre :
+
+« CONSTRUISONS ENSEMBLE DE NOUVELLES OPPORTUNITÉS. »
+
+Description :
+ARM GROUP est ouvert aux collaborations et aux partenariats permettant de développer ses activités.
+
+Boutons :
+- Devenir partenaire.
+- Nous contacter.
+
+## Section 7 : Actualités
+
+Titre :
+
+« SUIVEZ L'ÉVOLUTION D'ARM GROUP. »
+
+Cartes d'actualités :
+- Image.
+- Catégorie.
+- Date.
+- Titre.
+- Extrait.
+- Bouton Lire la suite.
+
+Afficher les actualités récentes publiées dans le CMS.
+
+Prévoir un état vide lorsque aucune actualité n'est disponible.
+
+## Section 8 : Footer
+
+Contenu :
+- Logo ARM GROUP.
+- Signature institutionnelle.
+- Présentation courte.
+- Navigation.
+- Liens vers les trois activités.
+- Coordonnées.
+- Réseaux sociaux.
+- Mentions légales.
+- Confidentialité.
+
+Le footer doit être bleu nuit, avec des séparateurs dorés discrets.
+
+---
+
+# ÉCRAN 02 : À PROPOS
+
+Objectif : présenter l'identité, l'organisation et les fondements du groupe.
+
+Sections :
+
+1. Hero institutionnel.
+2. Présentation générale.
+3. Origine et développement du groupe.
+4. Mission.
+5. Vision.
+6. Valeurs.
+7. Organisation et gouvernance.
+8. Présentation des cofondateurs après validation.
+9. Appel au partenariat.
+
+La présentation des fondateurs ne doit être publiée qu'après validation de leurs informations.
+
+---
+
+# ÉCRAN 03 : NOS ACTIVITÉS
+
+Objectif : présenter la structure multisectorielle du groupe.
+
+Hero :
+« TROIS SECTEURS. UNE VISION COMMUNE. »
+
+Afficher les trois activités dans des blocs distincts.
+
+Chaque bloc comporte :
+- Logo.
+- Photographie métier.
+- Secteur.
+- Présentation.
+- Positionnement.
+- Bouton Découvrir.
+
+Les trois activités doivent conserver une présentation graphique homogène.
+
+---
+
+# ÉCRAN 04 : ARM EXPRESS
+
+Objectif : présenter l'activité logistique et convertir les visiteurs vers l'application.
+
+Sections :
+
+1. Hero ARM EXPRESS.
+2. Présentation de la marketplace.
+3. Fonctionnement du service.
+4. Présentation des services disponibles.
+5. Présentation du réseau de coursiers internes.
+6. Avantages du service.
+7. Captures d'écran de l'application.
+8. Téléchargement Android.
+9. FAQ.
+10. Assistance.
+11. Footer.
+
+### Téléchargement Android
+
+Créer une section visuellement forte.
+
+Titre :
+« VOTRE LIVRAISON, EN QUELQUES CLICS. »
+
+Éléments :
+- Visuel smartphone.
+- Aperçu de l'application.
+- Bouton Télécharger sur Android.
+- QR code.
+- Informations de version lorsque disponibles.
+
+Le bouton doit pointer vers l'adresse officielle de distribution de l'application.
+
+Prévoir un système permettant de modifier cette adresse depuis l'administration.
+
+Ne pas afficher de lien Google Play fictif ni de QR code non fonctionnel.
+
+iOS sera présenté comme une disponibilité future uniquement lorsque cela sera pertinent.
+
+---
+
+# ÉCRAN 05 : ARM HARVEST
+
+Objectif : présenter le pôle agricole.
+
+Sections :
+
+1. Hero agricole.
+2. Présentation d'ARM HARVEST.
+3. Négoce de céréales.
+4. Approvisionnement et commercialisation.
+5. Transformation agricole.
+6. Valorisation des déchets agricoles.
+7. Approche de développement durable.
+8. Partenariats et approvisionnement.
+9. Contact.
+
+La direction artistique reste celle d'ARM GROUP : bleu nuit, blanc et or.
+
+Les photographies agricoles apportent les tonalités naturelles complémentaires.
+
+Ne pas présenter comme déjà opérationnelles les capacités qui ne sont pas encore confirmées.
+
+---
+
+# ÉCRAN 06 : ARM ESTATE
+
+Objectif : présenter le pôle immobilier.
+
+Sections :
+
+1. Hero architectural.
+2. Présentation.
+3. Domaines d'intervention.
+4. Développement immobilier.
+5. Projets et perspectives.
+6. Approche et vision.
+7. Partenariats.
+8. Contact.
+
+Les projets immobiliers réels seront ajoutés lorsqu'ils auront été validés et documentés.
+
+Ne pas inventer de portefeuille immobilier ou de réalisations.
+
+---
+
+# ÉCRAN 07 : NOTRE VISION
+
+Objectif : approfondir la philosophie et les ambitions d'ARM GROUP.
+
+Sections :
+
+- Vision entrepreneuriale.
+- Mission.
+- Principes de développement.
+- Complémentarité des activités.
+- Innovation.
+- Création de valeur.
+- Perspectives de développement.
+
+Privilégier les grandes compositions photographiques et les blocs éditoriaux aérés.
+
+---
+
+# ÉCRAN 08 : ACTUALITÉS
+
+Objectif : faire vivre le site et communiquer les évolutions du groupe.
+
+Fonctionnalités :
+
+- Liste des actualités.
+- Catégories.
+- Recherche.
+- Pagination.
+- Images de couverture.
+- Dates de publication.
+- Pages individuelles.
+- Partage sur les réseaux sociaux.
+
+Catégories possibles :
+- ARM GROUP.
+- ARM EXPRESS.
+- ARM HARVEST.
+- ARM ESTATE.
+- Partenariats.
+- Innovation.
+
+Chaque actualité possède une URL dédiée.
+
+---
+
+# ÉCRAN 09 : CONTACT
+
+Objectif : faciliter les prises de contact professionnelles.
+
+### Formulaire
+
+Champs :
+- Nom et prénom.
+- Organisation.
+- Adresse email.
+- Téléphone facultatif.
+- Objet.
+- Activité concernée.
+- Message.
+- Consentement.
+
+Catégories :
+- Partenariat.
+- Investissement.
+- Demande commerciale.
+- Fournisseur.
+- Presse et communication.
+- Autre.
+
+### Fonctionnement
+
+- Validation des champs.
+- Vérification de l'adresse email.
+- Protection anti-spam.
+- Enregistrement sécurisé.
+- Notification au destinataire configuré.
+- Message de confirmation.
+- Gestion des erreurs.
+
+Aucune soumission ne doit être considérée comme réussie avant confirmation du serveur.
+
+---
+
+# ÉCRAN 10 : DEVENIR PARTENAIRE
+
+Objectif : proposer un parcours dédié aux relations professionnelles.
+
+Contenu :
+- Présentation de l'approche partenariale.
+- Domaines concernés.
+- Formulaire de partenariat.
+- Activité concernée.
+- Nature de la collaboration.
+- Coordonnées.
+- Message.
+
+Prévoir un accusé de réception après envoi.
+
+Ne pas afficher de promesses de rendement financier.
+
+---
+
+# 7. SCROLLING ET ANIMATIONS
+
+Le scrolling doit contribuer à raconter progressivement l'histoire du groupe.
+
+## 7.1. Scroll vertical
+
+- Défilement naturel.
+- Sections clairement séparées.
+- Espacement généreux.
+- Navigation fluide.
+- Aucun blocage artificiel du défilement.
+
+## 7.2. Apparition des sections
+
+Utiliser des animations discrètes :
+
+- Fade-in.
+- Fade-up.
+- Slide léger.
+- Zoom photographique très modéré.
+
+Les animations ne doivent pas retarder l'accès aux informations.
+
+## 7.3. Effets au survol
+
+Sur les cartes :
+- Zoom léger de l'image.
+- Élévation discrète.
+- Accentuation de la bordure.
+- Animation de la flèche.
+
+Sur les boutons :
+- Éclaircissement de l'or.
+- Déplacement léger de l'icône.
+- Transition rapide.
+
+## 7.4. Barre de progression
+
+Une barre de progression de lecture peut être utilisée sur les pages éditoriales longues.
+
+Elle doit rester fine et discrète.
+
+## 7.5. Respect de l'accessibilité
+
+- Respect de `prefers-reduced-motion`.
+- Animations non indispensables à la compréhension.
+- Contrastes suffisants.
+- Navigation clavier.
+- États de focus visibles.
+
+---
+
+# 8. RESPONSIVE DESIGN
+
+Trois familles d'affichage.
+
+### Desktop
+
+- Navigation complète.
+- Grandes compositions.
+- Grilles de deux à trois colonnes.
+- Visuels panoramiques.
+
+### Tablette
+
+- Navigation adaptée.
+- Grilles de deux colonnes.
+- Textes et images rééquilibrés.
+
+### Mobile
+
+- Menu hamburger.
+- Sections empilées.
+- Cartes verticales.
+- Boutons adaptés au tactile.
+- Images recadrées.
+- Textes lisibles.
+- Footer organisé en accordéons si nécessaire.
+
+Prévoir des points de rupture indicatifs :
+- Mobile : jusqu'à 767 px.
+- Tablette : 768 à 1023 px.
+- Desktop : à partir de 1024 px.
+
+Les composants doivent s'adapter continuellement aux dimensions intermédiaires.
+
+---
+
+# 9. GESTION DES IMAGES
+
+Toutes les images devront être optimisées selon leur emplacement.
+
+### Standards
+
+- Hero : 1920 × 1080 px.
+- Visuels éditoriaux : 1200 × 800 px.
+- Cartes : 800 × 600 px.
+- Miniatures : 600 × 400 px.
+- Visuels mobiles : versions recadrées spécifiques.
+
+Formats :
+- WebP prioritaire.
+- AVIF lorsque compatible avec le pipeline.
+- SVG pour les éléments vectoriels.
+- PNG transparent pour les logos lorsque le SVG original n'est pas disponible.
+
+Fonctionnalités :
+- Lazy loading.
+- Dimensions déclarées.
+- `srcset`.
+- `sizes`.
+- `object-fit`.
+- Points focaux adaptés au cadrage.
+
+Les logos officiels ne doivent jamais être recréés par approximation.
+
+---
+
+# 10. ADMINISTRATION ET CMS
+
+Le site doit permettre à l'équipe de communication de gérer ses contenus.
+
+### Modules
+
+1. Gestion des pages.
+2. Gestion des activités.
+3. Gestion des actualités.
+4. Gestion des images.
+5. Gestion des coordonnées.
+6. Gestion des demandes de contact.
+7. Gestion des partenaires.
+8. Gestion des paramètres du site.
+
+### Rôles
+
+- Administrateur.
+- Éditeur.
+- Responsable communication.
+
+Les autorisations doivent être limitées selon les responsabilités.
+
+Les modifications de contenus doivent être possibles sans toucher au code.
+
+---
+
+# 11. ARCHITECTURE TECHNIQUE
+
+Stack envisagée :
+
+- Next.js.
+- TypeScript.
+- Tailwind CSS.
+- Framer Motion.
+- Sanity CMS ou solution équivalente.
+- API sécurisée.
+- GitHub.
+- Vercel ou Netlify.
+
+### Architecture logicielle
+
+- Composants communs.
+- Layout institutionnel partagé.
+- Pages indépendantes.
+- Données structurées.
+- Configuration centralisée.
+- Gestion des erreurs.
+- Variables d'environnement sécurisées.
+
+### Composants communs
+
+- Header.
+- Footer.
+- Hero.
+- Breadcrumb.
+- Boutons.
+- Cartes d'activités.
+- Cartes d'actualités.
+- Sections éditoriales.
+- Formulaires.
+- CTA.
+- Menus déroulants.
+
+---
+
+# 12. SEO, PERFORMANCE ET SÉCURITÉ
+
+### SEO
+
+- Métadonnées par page.
+- Open Graph.
+- Sitemap XML.
+- Robots.txt.
+- URLs propres.
+- Données structurées adaptées.
+- Images avec textes alternatifs.
+- Maillage interne.
+
+### Performance
+
+Objectifs Core Web Vitals :
+- LCP inférieur ou égal à 2,5 secondes.
+- INP inférieur ou égal à 200 ms.
+- CLS inférieur ou égal à 0,1.
+
+### Sécurité
+
+- HTTPS.
+- Validation serveur.
+- Protection anti-spam.
+- Contrôle des permissions.
+- Protection des formulaires.
+- Sauvegardes.
+- Gestion sécurisée des secrets.
+- Mises à jour des dépendances.
+
+### Accessibilité
+
+Objectif WCAG 2.2 AA.
+
+---
+
+# 13. RÈGLES INSTITUTIONNELLES NON NÉGOCIABLES
+
+1. Le logo ARM original doit conserver strictement son dessin.
+2. Les lettres ARM ne doivent pas être redessinées.
+3. Les couleurs peuvent être adaptées uniquement selon les règles de la famille de marques.
+4. Le bleu nuit, le blanc et l'or dominent l'univers institutionnel.
+5. Le header et le footer restent cohérents entre les pages.
+6. Les trois activités sont présentées avec une importance équilibrée.
+7. Aucune donnée financière non vérifiée ne doit être publiée.
+8. Aucune réalisation commerciale ou immobilière fictive ne doit être présentée.
+9. Les mentions juridiques doivent correspondre au statut réel du groupe.
+10. Les fonctionnalités non opérationnelles doivent être présentées comme des perspectives et non comme des services disponibles.
+
+---
+
+# 14. PHASAGE DE CONCEPTION
+
+### Phase 1 : Documentation
+Validation du présent document directeur.
+
+### Phase 2 : Architecture UX
+Organisation des parcours et wireframes fonctionnels.
+
+### Phase 3 : Design system
+Création des composants, couleurs, typographies, icônes et règles d'interaction.
+
+### Phase 4 : Conception des écrans
+Maquettes desktop, tablette et mobile.
+
+### Phase 5 : Validation
+Vérification de la cohérence institutionnelle et des parcours.
+
+### Phase 6 : Développement
+Intégration frontend, CMS et fonctionnalités backend.
+
+### Phase 7 : Tests
+Responsive, navigation, formulaires, performance, SEO et sécurité.
+
+### Phase 8 : Mise en production
+Déploiement, documentation et transfert administratif.
+
+---
+
+# 15. CRITÈRES DE VALIDATION FINALE
+
+Le site ne sera considéré comme prêt que lorsque :
+
+- Toutes les pages prévues seront intégrées.
+- Tous les liens seront fonctionnels.
+- Les trois activités seront correctement présentées.
+- Les formulaires seront opérationnels.
+- Le CMS sera administrable.
+- Les images seront optimisées.
+- Les versions mobile et desktop seront validées.
+- Les logos seront conformes.
+- Les performances seront mesurées.
+- Les règles de sécurité et d'accessibilité auront été vérifiées.
+
+---
+
+# OBJECTIF FINAL
+
+Créer une plateforme institutionnelle qui exprime clairement l'identité d'ARM GROUP, donne de la profondeur à ses trois activités et facilite les relations avec ses partenaires, investisseurs potentiels et publics.
+
+Le site doit être vivant sans être surchargé, moderne sans être expérimental, ambitieux sans être artificiel.
+
+**ARM GROUP**
+
+**ALLIANCE • RÉSEAU • MOBILITÉ**
+
+BUILDING TOMORROW.
