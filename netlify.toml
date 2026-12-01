@@ -1,0 +1,5 @@
+[build]
+  # Install dependencies from the lockfile only if they are not already present
+  # (normal Netlify builds install them beforehand), then build the Next.js app.
+  command = "[ -x node_modules/.bin/next ] || npm ci --no-audit --no-fund; npm run build"
+  publish = ".next"
