@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import { HeroSection } from '@/components/HeroSection'
 import { ActivityCard } from '@/components/ActivityCard'
@@ -11,7 +12,6 @@ import {
   ShieldCheck,
   Leaf,
   Target,
-  Building2,
   ArrowRight,
 } from 'lucide-react'
 
@@ -74,11 +74,12 @@ export default function Home() {
               </Link>
             </div>
             <div className="relative h-[500px] rounded-card overflow-hidden shadow-xl border border-or/10">
-              <img
+              <Image
                 src="/images/arm-group-about-hero.webp"
                 alt="Équipe ARM GROUP"
-                className="w-full h-full object-cover"
-                loading="lazy"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
               />
               <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-nuit/90 to-transparent">
                 <span className="text-xs text-or/60 font-bold uppercase tracking-widest">ARM GROUP</span>
@@ -231,8 +232,14 @@ export default function Home() {
             {getArticles(3).map((a) => (
               <StaggerItem key={a.slug}>
                 <article className="border border-or/10 rounded-card overflow-hidden hover:border-or/30 transition-colors h-full flex flex-col">
-                  <div className="h-40 overflow-hidden">
-                    <img src={a.image} alt={a.title} className="w-full h-full object-cover" loading="lazy" />
+                  <div className="relative h-40 overflow-hidden">
+                    <Image
+                      src={a.image}
+                      alt={a.title}
+                      fill
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                      className="object-cover"
+                    />
                   </div>
                   <div className="p-4 flex-1 flex flex-col">
                     <span className="text-or text-xs font-bold uppercase tracking-widest block mb-1">{a.category}</span>

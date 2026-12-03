@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Button } from '@/components/Button'
 import { Building2, Users, Target, Lightbulb, ShieldCheck, Handshake } from 'lucide-react'
@@ -59,11 +60,12 @@ export default function APropos() {
               </Link>
             </div>
             <div className="relative h-[500px] rounded-card overflow-hidden shadow-xl border border-or/10">
-              <img
+              <Image
                 src="/images/arm-group-about-hero.webp"
                 alt="Organisation ARM GROUP"
-                className="w-full h-full object-cover"
-                loading="lazy"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
               />
               <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-nuit/90 to-transparent">
                 <span className="text-xs text-or/60 font-bold uppercase tracking-widest">ARM GROUP</span>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import { Button } from '@/components/Button'
 import { Breadcrumb } from '@/components/Breadcrumb'
 import { JsonLd } from '@/components/JsonLd'
@@ -93,11 +94,12 @@ export default function ArmHarvest() {
               img: 'https://images.unsplash.com/photo-1574322324276-03e20e9831e5?q=80&w=800&auto=format&fit=crop',
             }].map((item, i) => (
               <div key={i} className="group relative h-64 overflow-hidden rounded-card border border-or/10">
-                <img
+                <Image
                   src={item.img}
                   alt={item.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  loading="lazy"
+                  fill
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-nuit/90 via-nuit/40 to-transparent flex flex-col justify-end p-6">
                   <h4 className="font-bold text-white text-lg mb-1">{item.title}</h4>

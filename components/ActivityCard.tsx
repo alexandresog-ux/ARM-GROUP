@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Button } from './Button'
+import Image from 'next/image'
 
 interface ActivityCardProps {
   name: string
@@ -24,11 +24,12 @@ export function ActivityCard({
       className="group relative flex flex-col h-full rounded-card overflow-hidden border border-or/10 bg-white transition-all duration-300 hover:border-or/30 hover:-translate-y-1 hover:shadow-xl"
     >
       <div className="relative h-48 overflow-hidden">
-        <img
+        <Image
           src={image}
           alt={name}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-          loading="lazy"
+          fill
+          sizes="(min-width: 768px) 33vw, 100vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-110"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-nuit/80 via-nuit/40 to-transparent" />
       </div>

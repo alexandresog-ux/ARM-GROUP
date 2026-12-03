@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/Reveal'
 import { articles, articleCategories } from '@/lib/content'
@@ -50,12 +51,13 @@ export default function Actualites() {
             {articles.map((article) => (
               <StaggerItem key={article.slug}>
                 <article className="border border-or/10 rounded-card overflow-hidden hover:border-or/30 transition-colors h-full flex flex-col">
-                  <div className="h-48 overflow-hidden">
-                    <img
+                  <div className="relative h-48 overflow-hidden">
+                    <Image
                       src={article.image}
                       alt={article.title}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
+                      fill
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                      className="object-cover"
                     />
                   </div>
                   <div className="p-6 flex-1 flex flex-col">

@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import { Button } from '@/components/Button'
 import { Breadcrumb } from '@/components/Breadcrumb'
 import { JsonLd } from '@/components/JsonLd'
 import { breadcrumbSchema } from '@/lib/structured-data'
-import { Truck, Package, MapPin, Smartphone, QrCode } from 'lucide-react'
+import { Truck, Package, MapPin, QrCode } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'ARM EXPRESS — Livraison rapide et fiable',
@@ -89,11 +90,13 @@ export default function ArmExpress() {
         <div className="container-max">
           <div className="bg-nuit p-8 md:p-12 rounded-card flex flex-col md:flex-row gap-8 items-center">
             <div className="md:w-1/2">
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1585574641539-2c1f756f5f28?q=80&w=800&auto=format&fit=crop"
                 alt="Application ARM EXPRESS"
+                width={800}
+                height={600}
+                sizes="(min-width: 768px) 50vw, 100vw"
                 className="w-full h-64 md:h-80 object-cover rounded-lg"
-                loading="lazy"
               />
             </div>
             <div className="md:w-1/2">

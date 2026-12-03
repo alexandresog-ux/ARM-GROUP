@@ -57,7 +57,7 @@ export function Footer() {
             </div>
             <p className="text-white/70 text-sm leading-relaxed max-w-xs">
               ARM GROUP développe des activités entrepreneuriales dans des secteurs
-              stratégiques, avec une vision tournée vers l'innovation, la croissance
+              stratégiques, avec une vision tournée vers l&apos;innovation, la croissance
               et la création de valeur durable.
             </p>
             <div className="flex gap-4 mt-6">
