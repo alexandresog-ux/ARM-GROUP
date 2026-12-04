@@ -518,10 +518,22 @@ http://localhost:3000
 
 ```bash
 npm run lint
+npm run typecheck
+npm test
 npm run build
 ```
 
-Les scripts doivent être définis dans `package.json`.
+### Qualité et intégration continue
+
+- `npm run lint` : analyse ESLint stricte.
+- `npm run typecheck` : vérification TypeScript sans émission.
+- `npm test` : tests Vitest des schémas Zod et des routes API.
+- `npm run test:watch` : tests en mode interactif.
+- `npm run build` : build de production.
+
+Le workflow GitHub Actions (`.github/workflows/ci.yml`) exécute lint, typecheck, tests et build sur chaque push vers `main` et chaque pull request. Dependabot surveille les dépendances npm et les actions GitHub chaque semaine.
+
+Pour ajouter un test, créer un fichier `tests/*.test.ts` puis lancer `npm test`.
 
 ---
 
