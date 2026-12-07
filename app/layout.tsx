@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 import { Inter, Manrope } from 'next/font/google'
 import './globals.css'
-import { Header } from '@/components/Header'
-import { Footer } from '@/components/Footer'
 import { JsonLd } from '@/components/JsonLd'
+import { SiteChrome } from '@/components/SiteChrome'
 import { organizationSchema, websiteSchema } from '@/lib/structured-data'
 
 const inter = Inter({
@@ -58,17 +57,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fr" className={`${inter.variable} ${manrope.variable}`}>
-      <body className="pt-20">
-        <a
-          href="#contenu"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-or focus:text-nuit focus:font-semibold focus:rounded-btn"
-        >
-          Aller au contenu
-        </a>
+      <body>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
-        <Header />
-        <main id="contenu">{children}</main>
-        <Footer />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   )
