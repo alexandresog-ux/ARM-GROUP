@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
+    "migrate:articles": "node scripts/migrate-articles-to-sanity.ts",
     "test": "vitest run",
     "test:watch": "vitest"
   },
