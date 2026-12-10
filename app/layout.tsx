@@ -1,22 +1,9 @@
 import type { Metadata } from 'next'
-import { Inter, Manrope } from 'next/font/google'
 import './globals.css'
+import { inter, manrope } from './fonts'
 import { JsonLd } from '@/components/JsonLd'
 import { SiteChrome } from '@/components/SiteChrome'
 import { organizationSchema, websiteSchema } from '@/lib/structured-data'
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
-const manrope = Manrope({
-  subsets: ['latin'],
-  variable: '--font-manrope',
-  display: 'swap',
-  weight: ['600', '700', '800'],
-})
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://armgroup.com'
 
