@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     description:
       'ARM GROUP développe des activités entrepreneuriales dans des secteurs stratégiques. Construire demain.',
     images: [
-      { url: '/images/arm-group-hero.webp', width: 1200, height: 630, alt: 'ARM GROUP' },
+      { url: '/images/arm-group-hero.webp', width: 1672, height: 941, alt: 'ARM GROUP' },
     ],
   },
   twitter: {
