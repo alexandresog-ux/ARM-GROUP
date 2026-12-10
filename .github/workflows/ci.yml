@@ -17,13 +17,27 @@ jobs:
     name: Lint, types, tests et build
     runs-on: ubuntu-latest
     env:
-      NEXT_PUBLIC_SITE_URL: https://armgroup.com
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+      NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_SANITY_PROJECT_ID }}
+      NEXT_PUBLIC_SANITY_DATASET: ${{ vars.NEXT_PUBLIC_SANITY_DATASET }}
+      NEXT_PUBLIC_SANITY_API_VERSION: ${{ vars.NEXT_PUBLIC_SANITY_API_VERSION }}
       RESEND_API_KEY: ci-dummy
       CONTACT_TO_EMAIL: ci@example.com
       FORM_FROM_EMAIL: ARM GROUP <ci@example.com>
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Vérifie les variables GitHub
+        run: |
+          missing=0
+          for v in NEXT_PUBLIC_SANITY_PROJECT_ID NEXT_PUBLIC_SANITY_DATASET NEXT_PUBLIC_SANITY_API_VERSION NEXT_PUBLIC_SITE_URL; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Variable GitHub '${v}' absente ou vide. Ajoute-la dans Settings > Secrets and variables > Actions > Variables."
+              missing=1
+            fi
+          done
+          exit $missing
 
       - name: Setup Node
         uses: actions/setup-node@v4
