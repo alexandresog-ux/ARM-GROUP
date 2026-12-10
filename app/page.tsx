@@ -5,7 +5,9 @@ import { HeroSection } from '@/components/HeroSection'
 import { ActivityCard } from '@/components/ActivityCard'
 import { Button } from '@/components/Button'
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/Reveal'
-import { getArticles } from '@/lib/content'
+import { getLatestArticles } from '@/lib/sanity/articles'
+import { urlFor } from '@/lib/sanity/image'
+import { formatArticleDate } from '@/lib/sanity/article-utils'
 import {
   Handshake,
   Lightbulb,
@@ -47,7 +49,10 @@ const engagements = [
   },
 ]
 
-export default function Home() {
+export const revalidate = 60
+
+export default async function Home() {
+  const articles = await getLatestArticles(3)
   return (
     <>
       <HeroSection />
@@ -229,13 +234,13 @@ export default function Home() {
             </Link>
           </div>
           <StaggerGroup className="grid md:grid-cols-3 gap-6">
-            {getArticles(3).map((a) => (
+            {articles.map((a) => (
               <StaggerItem key={a.slug}>
                 <article className="border border-or/10 rounded-card overflow-hidden hover:border-or/30 transition-colors h-full flex flex-col">
                   <div className="relative h-40 overflow-hidden">
                     <Image
-                      src={a.image}
-                      alt={a.title}
+                      src={urlFor(a.coverImage, 800)}
+                      alt={a.coverImage.alt || a.title}
                       fill
                       sizes="(min-width: 768px) 33vw, 100vw"
                       className="object-cover"
@@ -243,7 +248,7 @@ export default function Home() {
                   </div>
                   <div className="p-4 flex-1 flex flex-col">
                     <span className="text-or text-xs font-bold uppercase tracking-widest block mb-1">{a.category}</span>
-                    <span className="text-grisTexte text-xs mb-2 block">{a.date}</span>
+                    <span className="text-grisTexte text-xs mb-2 block">{formatArticleDate(a.publishedAt)}</span>
                     <h3 className="font-titres text-base font-bold text-nuit mb-2">{a.title}</h3>
                     <p className="text-grisTexte text-sm mb-4 flex-1">{a.excerpt}</p>
                     <Link href={`/actualites/${a.slug}`} className="text-or text-xs font-semibold flex items-center gap-1">
