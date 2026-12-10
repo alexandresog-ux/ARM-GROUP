@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/Reveal'
-import { articles, articleCategories } from '@/lib/content'
+import { getArticles, getArticleCategories } from '@/lib/sanity/articles'
+import { urlFor } from '@/lib/sanity/image'
+import { formatArticleDate } from '@/lib/sanity/article-utils'
 import { Newspaper, Search, ChevronRight } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -11,7 +13,13 @@ export const metadata: Metadata = {
   alternates: { canonical: '/actualites' },
 }
 
-export default function Actualites() {
+export const revalidate = 60
+
+export default async function Actualites() {
+  const [articles, categories] = await Promise.all([
+    getArticles(),
+    getArticleCategories(),
+  ])
   return (
     <>
       <section className="section-padding bg-white">
@@ -40,7 +48,7 @@ export default function Actualites() {
               </div>
               <select className="px-4 py-3 rounded-card border border-or/20 bg-white focus:outline-none focus:ring-2 focus:ring-or text-sm">
                 <option>Toutes les catégories</option>
-                {articleCategories.map((c) => (
+                {categories.map((c) => (
                   <option key={c}>{c}</option>
                 ))}
               </select>
@@ -53,8 +61,8 @@ export default function Actualites() {
                 <article className="border border-or/10 rounded-card overflow-hidden hover:border-or/30 transition-colors h-full flex flex-col">
                   <div className="relative h-48 overflow-hidden">
                     <Image
-                      src={article.image}
-                      alt={article.title}
+                      src={urlFor(article.coverImage, 800)}
+                      alt={article.coverImage.alt || article.title}
                       fill
                       sizes="(min-width: 768px) 33vw, 100vw"
                       className="object-cover"
@@ -64,7 +72,7 @@ export default function Actualites() {
                     <span className="text-or text-xs font-bold uppercase tracking-widest block mb-2">
                       {article.category}
                     </span>
-                    <span className="text-grisTexte text-xs mb-3 block">{article.date}</span>
+                    <span className="text-grisTexte text-xs mb-3 block">{formatArticleDate(article.publishedAt)}</span>
                     <h2 className="font-titres text-lg font-bold text-nuit mb-3 leading-tight">
                       {article.title}
                     </h2>
