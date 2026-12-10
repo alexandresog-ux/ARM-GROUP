@@ -38,6 +38,23 @@ describe('données structurées', () => {
     expect(schema.image).toEqual([`${baseUrl}${article.image}`])
   })
 
+  it('décrit un article avec une image absolue Sanity', () => {
+    const schema = articleSchema({
+      slug: 'mon-article',
+      title: 'Mon article',
+      category: 'Innovation',
+      date: '12 novembre 2026',
+      isoDate: '2026-11-12',
+      excerpt: 'Extrait.',
+      image: 'https://cdn.sanity.io/images/1gqya0xd/production/abc-1200x630.jpg',
+      content: [],
+    })
+
+    expect(schema.image).toEqual([
+      'https://cdn.sanity.io/images/1gqya0xd/production/abc-1200x630.jpg',
+    ])
+  })
+
   it('décrit un fil d’Ariane ordonné', () => {
     const schema = breadcrumbSchema([
       { name: 'Accueil', path: '/' },

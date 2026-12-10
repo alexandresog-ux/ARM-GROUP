@@ -37,7 +37,7 @@ export function articleSchema(article: Article): Record<string, unknown> {
     headline: article.title,
     description: article.excerpt,
     datePublished: article.isoDate,
-    image: [`${baseUrl}${article.image}`],
+    image: [article.image.startsWith('http') ? article.image : `${baseUrl}${article.image}`],
     mainEntityOfPage: `${baseUrl}/actualites/${article.slug}`,
     articleSection: article.category,
     inLanguage: 'fr',
