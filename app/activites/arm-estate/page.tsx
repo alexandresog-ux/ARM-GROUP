@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { Button } from '@/components/Button'
 import { Breadcrumb } from '@/components/Breadcrumb'
+import { HeroImage } from '@/components/HeroImage'
 import { JsonLd } from '@/components/JsonLd'
 import { breadcrumbSchema } from '@/lib/structured-data'
 import { Building, House, HardHat, Map } from 'lucide-react'
@@ -23,7 +24,7 @@ export default function ArmEstate() {
         ])}
       />
       <section className="relative section-padding overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/images/arm-estate-card.webp')] bg-cover bg-center opacity-60" />
+        <HeroImage src="/images/arm-estate-card.webp" className="opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-r from-nuit via-nuit/80 to-transparent" />
         <div className="container-max relative z-10">
           <div className="max-w-2xl">

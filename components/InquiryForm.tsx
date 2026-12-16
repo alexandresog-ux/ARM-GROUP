@@ -3,41 +3,15 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { Button } from './Button'
+import {
+  SUBJECTS,
+  CONTACT_ACTIVITIES,
+  PARTNERSHIP_ACTIVITIES,
+  COLLABORATIONS,
+} from '@/lib/validation'
 import { CheckCircle2, AlertCircle } from 'lucide-react'
 
 type Variant = 'contact' | 'partenariat'
-
-const SUBJECTS = [
-  'Partenariat',
-  'Investissement',
-  'Demande commerciale',
-  'Fournisseur',
-  'Presse et communication',
-  'Autre',
-]
-
-const CONTACT_ACTIVITIES = [
-  'Toutes les activités',
-  'ARM EXPRESS',
-  'ARM HARVEST',
-  'ARM ESTATE',
-]
-
-const PARTNERSHIP_ACTIVITIES = [
-  'ARM EXPRESS',
-  'ARM HARVEST',
-  'ARM ESTATE',
-  'Plusieurs activités',
-  'Non précisé',
-]
-
-const COLLABORATIONS = [
-  'Partenariat commercial',
-  'Investissement',
-  'Fourniture',
-  'Distribution',
-  'Autre',
-]
 
 const inputClass =
   'w-full px-4 py-3 rounded-card border border-or/20 bg-white focus:outline-none focus:ring-2 focus:ring-or text-sm'

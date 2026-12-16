@@ -3,9 +3,11 @@ import './globals.css'
 import { inter, manrope } from './fonts'
 import { JsonLd } from '@/components/JsonLd'
 import { SiteChrome } from '@/components/SiteChrome'
+import { Analytics } from '@/components/Analytics'
 import { organizationSchema, websiteSchema } from '@/lib/structured-data'
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://armgroup.com'
+const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || ''
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -35,6 +37,9 @@ export const metadata: Metadata = {
     images: ['/images/arm-group-hero.webp'],
   },
   robots: { index: true, follow: true },
+  ...(googleSiteVerification !== ''
+    ? { verification: { google: googleSiteVerification } }
+    : {}),
 }
 
 export default function RootLayout({
@@ -45,6 +50,7 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${inter.variable} ${manrope.variable}`}>
       <body>
+        <Analytics />
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <SiteChrome>{children}</SiteChrome>
       </body>

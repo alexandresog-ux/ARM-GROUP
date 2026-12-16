@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Button } from '@/components/Button'
 import { InquiryForm } from '@/components/InquiryForm'
+import { HeroImage } from '@/components/HeroImage'
 import { Handshake, Building2, Users, Target } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export default function DevenirPartenaire() {
   return (
     <>
       <section className="relative section-padding overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/images/arm-group-vision-banner.webp')] bg-cover bg-center opacity-50" />
+        <HeroImage src="/images/arm-group-vision-banner.webp" className="opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-r from-nuit via-nuit/80 to-transparent" />
         <div className="container-max relative z-10">
           <div className="max-w-2xl">

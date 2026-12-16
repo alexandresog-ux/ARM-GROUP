@@ -108,6 +108,8 @@ export const siteSettings = {
   baseline: 'BUILDING TOMORROW.',
   email: 'contact@armgroup.com',
   partnershipEmail: 'partenariat@armgroup.com',
-  phone: '+229 00 00 00 00',
+  // Renseigner le numéro officiel validé puis retirer le commentaire.
+  phone: '',
   address: 'Bénin',
+  addressCountry: 'BJ',
 }

@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
 import { Button } from './Button'
+import { HeroImage } from './HeroImage'
 import { Globe2, Users, Target } from 'lucide-react'
 
 interface HeroItem {
@@ -50,7 +51,7 @@ export function HeroSection() {
 
   return (
     <section className="relative section-padding overflow-hidden">
-      <div className="absolute inset-0 bg-[url('/images/arm-group-hero.webp')] bg-cover bg-center opacity-60" />
+      <HeroImage src="/images/arm-group-hero.webp" className="opacity-60" />
       <div className="absolute inset-0 bg-gradient-to-t from-nuit via-nuit/80 to-transparent" />
       <div className="container-max relative z-10">
         <motion.div

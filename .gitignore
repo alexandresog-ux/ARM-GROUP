@@ -18,8 +18,12 @@
 *.pem
 build.log
 
-# documentation interne (plans, audits)
-/docs/
+# documentation interne (plans d'exécution, audits .docx, téléchargements)
+/docs/*
+!/docs/ARM_GROUP_Plan_Action_IA.md
+!/docs/a-completer.md
+!/docs/exploitation.md
+!/docs/plan-de-mesure.md
 
 # debug
 npm-debug.log*

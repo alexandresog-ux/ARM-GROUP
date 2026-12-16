@@ -5,11 +5,18 @@
 
 **BUILDING TOMORROW.**
 
-Version : 1.0  
-Statut : Initialisation du projet  
+Version : 1.1  
+Statut : Développement en cours  
 Organisation : ARM GROUP  
 Implantation initiale : Bénin  
 Périmètre : Bénin • Afrique • International
+
+### Documentation associée
+
+- `docs/a-completer.md` — points bloquants nécessitant une validation humaine
+- `docs/exploitation.md` — environnements, variables, déploiement, surveillance, sauvegardes
+- `docs/plan-de-mesure.md` — objectifs, KPI et instrumentation GA4 / Search Console
+- `docs/ARM_GROUP_Plan_Action_IA.md` — plan d'action priorisé par rôle
 
 ---
 
@@ -129,10 +136,11 @@ Signature secondaire :
 |---|---|
 | `/` | Accueil |
 | `/a-propos` | Présentation institutionnelle |
-| `/nos-activites` | Présentation des trois activités |
+| `/activites` | Présentation des trois activités |
 | `/notre-vision` | Vision, mission et engagements |
-| `/actualites` | Actualités du groupe |
+| `/actualites` | Actualités du groupe (recherche, filtres, pagination) |
 | `/contact` | Contact et partenariats |
+| `/devenir-partenaire` | Formulaire de partenariat |
 
 ### Pages des activités
 
@@ -144,7 +152,8 @@ Signature secondaire :
 
 - `/actualites/[slug]`
 - `/mentions-legales`
-- `/politique-de-confidentialite`
+- `/confidentialite`
+- `/studio` (Sanity Studio, réservé aux éditeurs)
 
 ---
 
@@ -469,15 +478,26 @@ NEXT_PUBLIC_SITE_URL=
 NEXT_PUBLIC_SANITY_PROJECT_ID=
 NEXT_PUBLIC_SANITY_DATASET=
 NEXT_PUBLIC_SANITY_API_VERSION=
+SANITY_API_READ_TOKEN=
+SANITY_API_WRITE_TOKEN=
+SANITY_REVALIDATE_SECRET=
 
-SANITY_API_TOKEN=
-
-CONTACT_EMAIL=
-CONTACT_SERVICE_API_KEY=
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=
+FORM_FROM_EMAIL=
 
 NEXT_PUBLIC_ARM_EXPRESS_ANDROID_URL=
 NEXT_PUBLIC_ARM_EXPRESS_APK_URL=
+
+NEXT_PUBLIC_LINKEDIN_URL=
+NEXT_PUBLIC_X_URL=
+NEXT_PUBLIC_INSTAGRAM_URL=
+
+NEXT_PUBLIC_GA_ID=
+NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=
 ```
+
+Référence complète commentée : `.env.example` et `docs/exploitation.md`.
 
 Les variables devront être adaptées aux services effectivement configurés.
 
@@ -530,6 +550,7 @@ npm run build
 - `npm test` : tests Vitest des schémas Zod et des routes API.
 - `npm run test:watch` : tests en mode interactif.
 - `npm run build` : build de production.
+- `npm run optimize:images` : recompression des images lourdes de `public/images`.
 
 Le workflow GitHub Actions (`.github/workflows/ci.yml`) exécute lint, typecheck, tests et build sur chaque push vers `main` et chaque pull request. Dependabot surveille les dépendances npm et les actions GitHub chaque semaine.
 
@@ -580,7 +601,7 @@ Les modifications doivent être validées avant leur intégration dans la branch
 
 ## 16. ÉTAT DU PROJET
 
-**Statut initial : Projet à créer.**
+**Statut : développement en cours (phase P1 → P3).**
 
 | Élément | État |
 |---|---|
@@ -588,15 +609,15 @@ Les modifications doivent être validées avant leur intégration dans la branch
 | Architecture fonctionnelle | Définie |
 | Trois activités | Définies |
 | Maquettes graphiques | Validées |
-| Bibliothèque photographique | Ressources identifiées |
-| Architecture technique | À initialiser |
-| Projet Next.js | À créer |
-| Design system | À développer |
-| Frontend | À développer |
-| Backend | À développer |
-| CMS | À configurer |
-| Tests | À réaliser |
-| Déploiement | À réaliser |
+| Bibliothèque photographique | Intégrée et optimisée |
+| Architecture technique | Initialisée (Next.js 15, App Router, TypeScript strict) |
+| Design system | Développé (tokens, typographies, composants de base) |
+| Frontend | 13 pages implémentées |
+| Backend | API contact / partenariat / revalidate / health |
+| CMS | Sanity configuré — schéma `article` ; schémas `page` et `settings` à venir (P4) |
+| Tests | 9 fichiers Vitest (lint, typecheck, tests, build en CI) |
+| Déploiement | Netlify configuré (`netlify.toml`), CI GitHub Actions active |
+| Points restants | `docs/a-completer.md` |
 
 ---
 

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { Button } from '@/components/Button'
 import { Breadcrumb } from '@/components/Breadcrumb'
+import { HeroImage } from '@/components/HeroImage'
 import { JsonLd } from '@/components/JsonLd'
 import { breadcrumbSchema } from '@/lib/structured-data'
 import { Truck, Package, MapPin, QrCode } from 'lucide-react'
@@ -18,12 +19,16 @@ const breadcrumbItems = [
   { name: 'ARM EXPRESS', path: '/activites/arm-express' },
 ]
 
+const androidUrl = process.env.NEXT_PUBLIC_ARM_EXPRESS_ANDROID_URL || ''
+const apkUrl = process.env.NEXT_PUBLIC_ARM_EXPRESS_APK_URL || ''
+const downloadUrl = androidUrl || apkUrl
+
 export default function ArmExpress() {
   return (
     <>
       <JsonLd data={breadcrumbSchema(breadcrumbItems)} />
       <section className="relative section-padding overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/images/arm-express-card.webp')] bg-cover bg-center opacity-60" />
+        <HeroImage src="/images/arm-express-card.webp" className="opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-r from-nuit via-nuit/80 to-transparent" />
         <div className="container-max relative z-10">
           <div className="max-w-2xl">
@@ -48,9 +53,15 @@ export default function ArmExpress() {
               réseau de coursiers dédiés, une application mobile de suivi et
               une couverture géographique étendue.
             </p>
-            <Button variant="primary" href="#" arrow>
-              Télécharger l’application
-            </Button>
+            {downloadUrl ? (
+              <Button variant="primary" href={downloadUrl} arrow>
+                Télécharger l’application
+              </Button>
+            ) : (
+              <p className="text-white/75 text-sm border-l-2 border-or pl-4">
+                Application Android disponible prochainement.
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -109,12 +120,31 @@ export default function ArmExpress() {
                 en temps réel et gérer vos envois simplement.
               </p>
               <div className="flex flex-col gap-3">
-                <Button variant="primary" href="#" className="w-full sm:w-auto">
-                  Télécharger sur Android
-                </Button>
+                {androidUrl ? (
+                  <Button variant="primary" href={androidUrl} className="w-full sm:w-auto">
+                    Télécharger sur Android
+                  </Button>
+                ) : (
+                  <p className="text-white/75 text-sm border-l-2 border-or pl-4">
+                    Lien Google Play à venir.
+                  </p>
+                )}
+                {apkUrl && (
+                  <a
+                    href={apkUrl}
+                    download
+                    className="text-or text-sm font-semibold hover:underline"
+                  >
+                    Télécharger l’APK directement
+                  </a>
+                )}
                 <div className="flex items-center gap-4 text-white/70">
                   <QrCode className="w-10 h-10" />
-                  <span className="text-xs text-white/60">Scannez pour télécharger</span>
+                  <span className="text-xs text-white/60">
+                    {downloadUrl
+                      ? 'Scannez pour télécharger'
+                      : 'QR code disponible au lancement'}
+                  </span>
                 </div>
               </div>
             </div>

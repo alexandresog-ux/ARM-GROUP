@@ -18,6 +18,14 @@ const config: Config = {
         grisFonce: '#263247',
         grisClair: '#F4F6FA',
         blanc: '#FFFFFF',
+        harvest: {
+          DEFAULT: '#173D32',
+          ivoire: '#F5F3EB',
+        },
+        estate: {
+          DEFAULT: '#101C35',
+          ivoire: '#F7F5EF',
+        },
       },
       fontFamily: {
         titres: ['var(--font-manrope)', 'sans-serif'],

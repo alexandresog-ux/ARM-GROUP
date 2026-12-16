@@ -4,20 +4,24 @@ import { siteSettings } from './content'
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://armgroup.com'
 
 export function organizationSchema(): Record<string, unknown> {
-  return {
+  const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: siteSettings.name,
     url: baseUrl,
     email: siteSettings.email,
-    telephone: siteSettings.phone,
     slogan: siteSettings.baseline,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Dakar',
-      addressCountry: 'SN',
+      addressCountry: siteSettings.addressCountry,
     },
   }
+
+  if (siteSettings.phone) {
+    schema.telephone = siteSettings.phone
+  }
+
+  return schema
 }
 
 export function websiteSchema(): Record<string, unknown> {

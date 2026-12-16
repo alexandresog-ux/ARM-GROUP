@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/Button'
+import { HeroImage } from '@/components/HeroImage'
 import { Globe2, Users, Target, Lightbulb, ShieldCheck, Handshake } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export default function NotreVision() {
   return (
     <>
       <section className="bg-nuit section-padding relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/images/arm-group-vision-banner.webp')] bg-cover bg-center opacity-40" />
+        <HeroImage src="/images/arm-group-vision-banner.webp" className="opacity-40" />
         <div className="container-max relative z-10">
           <div className="max-w-2xl text-center">
             <span className="text-or font-bold text-xs uppercase tracking-widest block mb-4">

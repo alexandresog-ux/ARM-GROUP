@@ -23,3 +23,13 @@ export interface SanityArticle {
   body: PortableTextBlock[]
   seo?: ArticleSeo
 }
+
+export interface ArticleListItem {
+  _id: string
+  title: string
+  slug: string
+  excerpt: string
+  category: string
+  publishedAt: string
+  coverImage: ArticleCoverImage
+}

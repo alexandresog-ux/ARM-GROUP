@@ -29,21 +29,39 @@ export default function MentionsLegales() {
               <h2 className="font-titres text-xl font-bold text-nuit mb-3">Éditeur du site</h2>
               <p>Le présent site est édité par {siteSettings.name}.</p>
               <ul className="mt-3 space-y-1 text-sm">
-                <li>Forme juridique : [à compléter après validation]</li>
+                <li>
+                  Forme juridique : à compléter par la direction (information
+                  non communiquée à ce stade)
+                </li>
                 <li>Siège social : {siteSettings.address}</li>
                 <li>Email : {siteSettings.email}</li>
-                <li>Téléphone : {siteSettings.phone}</li>
+                {siteSettings.phone && <li>Téléphone : {siteSettings.phone}</li>}
               </ul>
             </div>
             <div>
               <h2 className="font-titres text-xl font-bold text-nuit mb-3">
                 Directeur de la publication
               </h2>
-              <p>[À compléter : nom et fonction du responsable de publication.]</p>
+              <p>
+                Nom et fonction du responsable de publication : à compléter par
+                la direction.
+              </p>
             </div>
             <div>
               <h2 className="font-titres text-xl font-bold text-nuit mb-3">Hébergement</h2>
-              <p>[À compléter : nom, adresse et coordonnées de l’hébergeur.]</p>
+              <p>
+                Site déployé sur Netlify, Inc. — 44 Montgomery Street, Suite
+                300, San Francisco, CA 94104, États-Unis (
+                <a
+                  href="https://www.netlify.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-or hover:underline"
+                >
+                  netlify.com
+                </a>
+                ).
+              </p>
             </div>
             <div>
               <h2 className="font-titres text-xl font-bold text-nuit mb-3">

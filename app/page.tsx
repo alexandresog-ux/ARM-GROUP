@@ -5,6 +5,7 @@ import { HeroSection } from '@/components/HeroSection'
 import { ActivityCard } from '@/components/ActivityCard'
 import { Button } from '@/components/Button'
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/Reveal'
+import { HeroImage } from '@/components/HeroImage'
 import { getLatestArticles } from '@/lib/sanity/articles'
 import { urlFor } from '@/lib/sanity/image'
 import { formatArticleDate } from '@/lib/sanity/article-utils'
@@ -174,7 +175,11 @@ export default async function Home() {
 
       {/* Section : Notre vision */}
       <section className="bg-nuit section-padding relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/images/arm-group-vision-banner.webp')] bg-cover bg-center opacity-40" />
+        <HeroImage
+          src="/images/arm-group-vision-banner.webp"
+          className="opacity-40"
+          priority={false}
+        />
         <Reveal className="container-max relative z-10">
           <div className="max-w-2xl text-center">
             <span className="text-or font-bold text-xs uppercase tracking-widest block mb-4">

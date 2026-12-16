@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { getArticles } from '@/lib/sanity/articles'
+import { getArticles, getArticlesFiltered } from '@/lib/sanity/articles'
 import { client } from '@/lib/sanity/client'
 import {
   formatArticleDate,
@@ -9,6 +9,11 @@ import {
   toArticleDate,
 } from '@/lib/sanity/article-utils'
 import type { ArticleCoverImage, ArticleSeo } from '@/lib/sanity/types'
+
+vi.mock('next/cache', () => ({
+  unstable_cache: (fn: unknown) => fn,
+  revalidateTag: vi.fn(),
+}))
 
 describe('article-utils', () => {
   it('formate une date ISO en français (UTC)', () => {
@@ -70,5 +75,118 @@ describe('client Sanity', () => {
     await expect(getArticles()).rejects.toThrow(
       /Sanity injoignable \(liste des articles\)[\s\S]*Request timed out/,
     )
+  })
+})
+
+describe('getArticlesFiltered', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  function mockFetch(
+    impl: (query: string) => unknown,
+  ): ReturnType<typeof vi.spyOn> {
+    return vi
+      .spyOn(client, 'fetch')
+      .mockImplementation(impl as never)
+  }
+
+  it('passe les filtres en paramètres liés et pagine côté Sanity', async () => {
+    const spy = mockFetch((query) => {
+      if (query.startsWith('count(')) return Promise.resolve(20)
+      return Promise.resolve([])
+    })
+
+    const result = await getArticlesFiltered(
+      { q: 'ré"colte & vivant', categorie: 'INCONNU', page: 2 },
+      ['ARM GROUP', 'ARM EXPRESS'],
+    )
+
+    expect(result.categorie).toBe('')
+    expect(result.total).toBe(20)
+    expect(result.pageCount).toBe(3)
+    expect(result.page).toBe(2)
+
+    const countCall = spy.mock.calls.find((call: unknown[]) =>
+      String(call[0]).startsWith('count('),
+    )
+    expect(countCall?.[1]).toEqual({
+      pattern: 'ré* colte* vivant*',
+      categorie: '',
+    })
+
+    const listCall = spy.mock.calls.find((call: unknown[]) =>
+      String(call[0]).includes('order(publishedAt desc)['),
+    )
+    expect(String(listCall?.[0])).toContain('$pattern')
+    expect(String(listCall?.[0])).toContain('$start...$end')
+    expect(String(listCall?.[0])).not.toContain('ré"colte')
+    expect(listCall?.[1]).toEqual({
+      pattern: 'ré* colte* vivant*',
+      categorie: '',
+      start: 9,
+      end: 18,
+    })
+  })
+
+  it('clamppe une page hors bornes sur la dernière page', async () => {
+    const spy = mockFetch((query) => {
+      if (query.startsWith('count(')) return Promise.resolve(10)
+      return Promise.resolve([])
+    })
+
+    const result = await getArticlesFiltered(
+      { q: '', categorie: '', page: 999 },
+      [],
+    )
+
+    expect(result.pageCount).toBe(2)
+    expect(result.page).toBe(2)
+
+    const listCall = spy.mock.calls.find((call: unknown[]) =>
+      String(call[0]).includes('order(publishedAt desc)['),
+    )
+    expect(listCall?.[1]).toMatchObject({ start: 9, end: 18 })
+  })
+
+  it('gère une recherche vide (aucun filtre appliqué)', async () => {
+    const spy = mockFetch((query) => {
+      if (query.startsWith('count(')) return Promise.resolve(0)
+      return Promise.resolve([])
+    })
+
+    const result = await getArticlesFiltered(
+      { q: '   ', categorie: '', page: 1 },
+      [],
+    )
+
+    expect(result.total).toBe(0)
+    expect(result.pageCount).toBe(0)
+    expect(result.page).toBe(1)
+    expect(result.articles).toEqual([])
+
+    const countCall = spy.mock.calls.find((call: unknown[]) =>
+      String(call[0]).startsWith('count('),
+    )
+    expect(countCall?.[1]).toMatchObject({ pattern: '', categorie: '' })
+  })
+
+  it('conserve une catégorie connue', async () => {
+    const spy = mockFetch((query) => {
+      if (query.startsWith('count(')) return Promise.resolve(5)
+      return Promise.resolve([])
+    })
+
+    const result = await getArticlesFiltered(
+      { q: '', categorie: 'ARM EXPRESS', page: 1 },
+      ['ARM GROUP', 'ARM EXPRESS'],
+    )
+
+    expect(result.categorie).toBe('ARM EXPRESS')
+
+    const countCall = spy.mock.calls.find((call: unknown[]) =>
+      String(call[0]).startsWith('count('),
+    )
+    expect(countCall?.[1]).toMatchObject({ categorie: 'ARM EXPRESS' })
   })
 })

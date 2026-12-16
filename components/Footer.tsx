@@ -43,6 +43,24 @@ const ACTIVITES = [
   { label: 'ARM ESTATE', href: '/activites/arm-estate' },
 ]
 
+const SOCIAL_LINKS = [
+  {
+    label: 'LinkedIn',
+    href: process.env.NEXT_PUBLIC_LINKEDIN_URL || '',
+    Icon: LinkedinIcon,
+  },
+  {
+    label: 'X',
+    href: process.env.NEXT_PUBLIC_X_URL || '',
+    Icon: TwitterIcon,
+  },
+  {
+    label: 'Instagram',
+    href: process.env.NEXT_PUBLIC_INSTAGRAM_URL || '',
+    Icon: InstagramIcon,
+  },
+].filter((link) => link.href !== '')
+
 export function Footer() {
   return (
     <footer className="bg-nuit text-white border-t border-or/20">
@@ -60,17 +78,22 @@ export function Footer() {
               stratégiques, avec une vision tournée vers l&apos;innovation, la croissance
               et la création de valeur durable.
             </p>
-            <div className="flex gap-4 mt-6">
-              <a href="#" aria-label="LinkedIn" className="text-white/70 hover:text-or transition-colors">
-                <LinkedinIcon className="w-5 h-5" />
-              </a>
-              <a href="#" aria-label="X" className="text-white/70 hover:text-or transition-colors">
-                <TwitterIcon className="w-5 h-5" />
-              </a>
-              <a href="#" aria-label="Instagram" className="text-white/70 hover:text-or transition-colors">
-                <InstagramIcon className="w-5 h-5" />
-              </a>
-            </div>
+            {SOCIAL_LINKS.length > 0 && (
+              <div className="flex gap-4 mt-6">
+                {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="text-white/70 hover:text-or transition-colors"
+                  >
+                    <Icon className="w-5 h-5" />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           <div>
@@ -118,15 +141,17 @@ export function Footer() {
                 <MapPin className="w-4 h-4 mt-0.5 text-or" />
                 <span className="text-sm leading-tight">{siteSettings.address}</span>
               </li>
-              <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-or" />
-                <a
-                  href={`tel:${siteSettings.phone.replace(/[^+\d]/g, '')}`}
-                  className="text-sm hover:text-or transition-colors"
-                >
-                  {siteSettings.phone}
-                </a>
-              </li>
+              {siteSettings.phone && (
+                <li className="flex items-center gap-3">
+                  <Phone className="w-4 h-4 text-or" />
+                  <a
+                    href={`tel:${siteSettings.phone.replace(/[^+\d]/g, '')}`}
+                    className="text-sm hover:text-or transition-colors"
+                  >
+                    {siteSettings.phone}
+                  </a>
+                </li>
+              )}
               <li className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-or" />
                 <a

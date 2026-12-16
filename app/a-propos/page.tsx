@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Button } from '@/components/Button'
+import { HeroImage } from '@/components/HeroImage'
 import { Building2, Users, Target, Lightbulb, ShieldCheck, Handshake } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export default function APropos() {
   return (
     <>
       <section className="relative section-padding overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/images/arm-group-about-hero.webp')] bg-cover bg-center opacity-50" />
+        <HeroImage src="/images/arm-group-about-hero.webp" className="opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-r from-nuit via-nuit/80 to-transparent" />
         <div className="container-max relative z-10">
           <div className="max-w-2xl">

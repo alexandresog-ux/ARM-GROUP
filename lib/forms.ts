@@ -92,6 +92,14 @@ export async function handleInquiry<T extends z.ZodType>(
         { status: 502 },
       )
     }
+  } else if (process.env.NODE_ENV === 'production') {
+    return NextResponse.json(
+      {
+        error:
+          'Le service d’envoi n’est pas configuré. Veuillez contacter l’équipe par email.',
+      },
+      { status: 503 },
+    )
   } else {
     console.log(
       `[${kind}] demande reçue — ${String(data.name)} <${String(data.email)}>`,

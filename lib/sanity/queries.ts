@@ -23,4 +23,22 @@ export const articleSlugsQuery = groq`*[_type == "article" && defined(slug.curre
 
 export const articleCategoriesQuery = groq`array::unique(*[_type == "article" && defined(category)].category)`
 
+const articleListFields = `
+  _id,
+  title,
+  "slug": slug.current,
+  excerpt,
+  category,
+  publishedAt,
+  coverImage { ..., alt }
+`
+
+const articleFilterClause = `defined(slug.current) &&
+  ($pattern == "" || title match $pattern || excerpt match $pattern) &&
+  ($categorie == "" || category == $categorie)`
+
+export const articlesFilteredQuery = groq`*[_type == "article" && ${articleFilterClause}] | order(publishedAt desc)[$start...$end] { ${articleListFields} }`
+
+export const articlesCountQuery = groq`count(*[_type == "article" && ${articleFilterClause}])`
+
 export const sitemapArticlesQuery = groq`*[_type == "article" && defined(slug.current)] | order(publishedAt desc) { "slug": slug.current, publishedAt, _updatedAt }`

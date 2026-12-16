@@ -1,0 +1,103 @@
+# Plan d'action de correction — ARM GROUP
+
+Audit réalisé par l'**Équipe IA d'excellence** (11 rôles) le 15 décembre 2026, puis validation et exécution.
+
+**Statut global : P0, P1, P2 et P3 exécutés. P4 et P5 en attente de décision.**
+
+Chaque item indique le rôle responsable et l'état d'avancement.
+
+---
+
+## P0 — À corriger maintenant
+
+| # | Élément | Responsable | Statut |
+|---|---------|-------------|--------|
+| P0.1a | JSON-LD : `Dakar/SN` → `Bénin` (`addressCountry: 'BJ'`) | Expert Métier / Développeur | ✅ Fait — `lib/structured-data.ts` |
+| P0.1b | Téléphone `+229 00 00 00 00` → retiré tant que non validé (masqué dans footer et mentions légales) | Expert Métier | ✅ Fait — `lib/content.ts` (à renseigner : `docs/a-completer.md` §1) |
+| P0.1c | Fallback email : en production sans `RESEND_API_KEY` → erreur 503 explicite au lieu d'un faux 200 | Architecte / Développeur | ✅ Fait — `lib/forms.ts` |
+| P0.1d | Rate limit persistant (Redis / Upstash) | Architecte Solution | ⏳ Reporté — documenté (`docs/exploitation.md` §6) |
+| P0.2a | Liens ARM EXPRESS `href="#"` → variables d'environnement + état « à venir » honnête | Développeur | ✅ Fait — `app/activites/arm-express/page.tsx` |
+| P0.2b | QR code : textuel en attendant l'image officielle | Expert Métier | ✅ Fait (mention explicite) |
+| P0.2c | Réseaux sociaux `href="#"` → masqués tant que `NEXT_PUBLIC_*_URL` non renseignées | Développeur | ✅ Fait — `components/Footer.tsx` |
+| P0.2d | Mentions légales : hébergeur renseigné (Netlify) ; forme juridique et directeur de publication laissés en attente (non inventés) | Expert Métier | ✅ Fait — reste à valider (§1) |
+| P0.3 | README : routes, variables d'environnement, statut du projet alignés sur la réalité | Auteur / PM | ✅ Fait |
+| P0.4 | Commit / merge de la branche `feat/p1-6-actualites-filtres` | Développeur | ⏳ **À faire par l'utilisateur** (voir § « Reste à faire ») |
+
+---
+
+## P1 — Important
+
+| # | Élément | Responsable | Statut |
+|---|---------|-------------|--------|
+| P1.1 | Compression des images (heroes 2,4 Mo) — 6,22 Mo économisés, script `npm run optimize:images` | Développeur / UX | ✅ Fait — `scripts/optimize-images.mjs` |
+| P1.2 | Passer les heroes en `next/image` (aujourd'hui `bg-[url()]`) | Développeur / UX | ⏳ Reporté (P5) — priorité moindre après compression |
+| P1.6 | Filtres/pagination actualités : formulaire GET + `searchParams` + pagination + état vide + `noindex` des pages filtrées | Product Manager / Développeur | ✅ Fait — `app/actualites/page.tsx` |
+
+---
+
+## P2 — À faire rapidement
+
+| # | Élément | Responsable | Statut |
+|---|---------|-------------|--------|
+| P2.1 | Listes de champs dupliquées (`validation.ts` ↔ `InquiryForm.tsx`) → import unique | Développeur | ✅ Fait — `components/InquiryForm.tsx` |
+| P2.2 | Supprimer les doublons `IMAGES/*.webp` | Développeur | ✅ Fait (maquettes PNG conservées) |
+| P2.3 | Dépendances `@fontsource/*` inutilisées | Développeur | ✅ Fait (`npm uninstall`) |
+| P2.4 | `app/error.tsx` + `app/global-error.tsx` | Développeur | ✅ Fait |
+| P2.5 | Favicon provisoire `app/icon.svg` (à remplacer par le logo officiel) | UX/UI | ✅ Fait (provisoire) |
+| P2.6 | ESLint qui tombait en OOM : ignores ajoutés (`.netlify`, `.agents`, `IMAGES`, `public`) | Développeur | ✅ Fait — `eslint.config.mjs` |
+
+---
+
+## P3 — Optimisation et qualité
+
+| # | Élément | Responsable | Statut |
+|---|---------|-------------|--------|
+| P3.1 | Analytics GA4 : `components/Analytics.tsx` (activation via `NEXT_PUBLIC_GA_ID`) | Growth Marketer | ✅ Fait — **RGPD : activer après bandeau de consentement** |
+| P3.2 | Search Console : `metadata.verification` via `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Growth Marketer | ✅ Fait (variable à renseigner) |
+| P3.3 | Variables ARM EXPRESS dans `.env.example` | Développeur | ✅ Fait |
+| P3.4 | Headers de sécurité (`next.config.js`) : X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS | Architecte / Cybersécurité | ✅ Fait — **CSP : reportée** (risque de casser les scripts inline, à faire avec nonces) |
+| P3.5 | `/api/health` | Architecte | ✅ Fait |
+| P3.6 | Docs : `docs/a-completer.md`, `docs/exploitation.md`, `docs/plan-de-mesure.md` | PM / Chercheur | ✅ Fait |
+| P3.7 | `build.log` obsolète | Développeur | ✅ Supprimé (déjà gitignoré) |
+| P3.8 | CI : cache npm | Architecte | ✅ Déjà en place (`ci.yml`) |
+| P3.9 | Rate limiting persistant (reprise de P0.1d) | Architecte | ⏳ Reporté |
+
+---
+
+## P4 — CMS Sanity (planifié, non exécuté)
+
+| # | Élément | Responsable | Statut |
+|---|---------|-------------|--------|
+| P4.1 | Schémas Sanity `page` et `settings` (contenus institutionnels + coordonnées éditables) | AI Engineer / Développeur | ⏳ À faire |
+| P4.2 | Bascule des pages institutionnelles de l'en dur vers Sanity | Product Manager / Développeur | ⏳ À faire |
+| P4.3 | Tableau de bord éditorial (catégories, brouillons) | Product Manager | ⏳ À faire |
+| P4.4 | Notification email des leads + export CRM | AI Engineer / Commercial B2B | ⏳ À faire |
+
+---
+
+## P5 — Architecture long terme (planifié, non exécuté)
+
+| # | Élément | Responsable | Statut |
+|---|---------|-------------|--------|
+| P5.1 | Restructuration `src/`, `features/`, `data/`, `types/` | Architecte Solution | ⏳ Refonte lourde |
+| P5.2 | Composant `Logo` officiel + dossier `public/assets/` par entité | UX/UI | ⏳ Nécessite le fichier logo |
+| P5.3 | Design system complet (boutons, cards, grilles) | UX/UI | ⏳ Tokens Harvest/Estate déjà ajoutés au `tailwind.config.ts` |
+| P5.4 | Harnais Playwright + tests de composants | Développeur / Qualité | ⏳ À faire |
+| P5.5 | CSP avec nonces | Cybersécurité | ⏳ À faire |
+| P5.6 | Passer heroes en `next/image` (reprise P1.2) | Développeur | ⏳ À faire |
+
+---
+
+## Reste à faire (action humaine)
+
+1. **Committer et merger** la branche `feat/p1-6-actualites-filtres` (travail de la session précédente + corrections de cette session).
+2. Renseigner les éléments de `docs/a-completer.md` (téléphone, mentions légales, liens Android, emails ReSend, GA4, Search Console).
+3. Exécuter `npm audit` et traiter les vulnérabilités signalées.
+4. Planifier P4 (CMS) et P5 (architecture).
+
+### Vérifications de cette session
+
+- `npm run lint` ✅
+- `npm run typecheck` ✅
+- `npm test` ✅ — 67 tests, 9 fichiers
+- `npm run build` ✅ — 0 erreur, 27 pages générées
