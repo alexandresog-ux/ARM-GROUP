@@ -48,11 +48,44 @@ const pageFields = `
   title,
   "slug": slug.current,
   intro,
+  hero {
+    eyebrow,
+    heading,
+    intro,
+    image { ..., alt, caption, captionEyebrow },
+    align,
+    overlay
+  },
+  sectionsMode,
   sections[] {
     key,
     eyebrow,
     heading,
-    body
+    headingLevel,
+    layout,
+    tone,
+    centered,
+    columns,
+    cardVariant,
+    body,
+    items[] {
+      title,
+      description,
+      eyebrow,
+      accent,
+      icon,
+      href,
+      image { ..., alt, caption, captionEyebrow }
+    },
+    image { ..., alt, caption, captionEyebrow },
+    cta { label, href, variant },
+    panel {
+      title,
+      body,
+      contactLabel,
+      contactValue,
+      cta { label, href }
+    }
   },
   seo { metaTitle, metaDescription, ogImage { ..., alt } }
 `

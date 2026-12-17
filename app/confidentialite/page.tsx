@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
+import { PageRenderer } from '@/components/PageRenderer'
 import { siteSettings } from '@/lib/content'
+import { getPageBySlug } from '@/lib/sanity/pages'
 
 export const metadata: Metadata = {
   title: 'Politique de confidentialité',
@@ -7,7 +9,15 @@ export const metadata: Metadata = {
   alternates: { canonical: '/confidentialite' },
 }
 
-export default function Confidentialite() {
+export const revalidate = 60
+
+export default async function Confidentialite() {
+  const page = await getPageBySlug('confidentialite').catch(() => null)
+
+  if (page) {
+    return <PageRenderer page={page} />
+  }
+
   return (
     <>
       <section className="bg-nuit section-padding">

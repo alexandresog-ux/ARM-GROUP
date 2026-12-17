@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { Button } from '@/components/Button'
 import { InquiryForm } from '@/components/InquiryForm'
 import { HeroImage } from '@/components/HeroImage'
+import { PageRenderer } from '@/components/PageRenderer'
+import { getPageBySlug } from '@/lib/sanity/pages'
 import { Handshake, Building2, Users, Target } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -10,7 +12,61 @@ export const metadata: Metadata = {
   alternates: { canonical: '/devenir-partenaire' },
 }
 
-export default function DevenirPartenaire() {
+export const revalidate = 60
+
+function FormulairePartenariat() {
+  return (
+    <>
+      <div
+        id="formulaire-partenariat"
+        className="scroll-mt-24 mt-16 pt-16 border-t border-or/10 grid lg:grid-cols-2 gap-12"
+      >
+        <div>
+          <h3 className="font-titres text-2xl font-bold text-nuit mb-4">
+            FORMULAIRE DE PARTENARIAT
+          </h3>
+          <p className="text-grisTexte text-sm leading-relaxed mb-4">
+            Présentez votre organisation, le domaine de collaboration
+            envisagé et votre projet. Notre équipe étudie chaque demande avec
+            attention.
+          </p>
+          <p className="text-grisTexte text-sm leading-relaxed">
+            Les informations transmises sont utilisées uniquement pour
+            répondre à votre demande, conformément à notre politique de
+            confidentialité.
+          </p>
+        </div>
+        <InquiryForm variant="partenariat" />
+      </div>
+
+      <div className="mt-16 p-8 bg-or/5 rounded-card border border-or/20 text-center">
+        <p className="text-grisTexte text-sm mb-4">
+          <strong className="text-nuit">Note importante :</strong> ARM GROUP
+          ne fait aucune promesse de rendement financier non vérifiée.
+          Toute collaboration est soumise à une étude sérieuse et
+          documentée.
+        </p>
+      </div>
+    </>
+  )
+}
+
+export default async function DevenirPartenaire() {
+  const page = await getPageBySlug('devenir-partenaire').catch(() => null)
+
+  if (page) {
+    return (
+      <>
+        <PageRenderer page={page} />
+        <section className="bg-white section-padding">
+          <div className="container-max">
+            <FormulairePartenariat />
+          </div>
+        </section>
+      </>
+    )
+  }
+
   return (
     <>
       <section className="relative section-padding overflow-hidden">
@@ -111,36 +167,7 @@ export default function DevenirPartenaire() {
             </div>
           </div>
 
-          <div
-            id="formulaire-partenariat"
-            className="scroll-mt-24 mt-16 pt-16 border-t border-or/10 grid lg:grid-cols-2 gap-12"
-          >
-            <div>
-              <h3 className="font-titres text-2xl font-bold text-nuit mb-4">
-                FORMULAIRE DE PARTENARIAT
-              </h3>
-              <p className="text-grisTexte text-sm leading-relaxed mb-4">
-                Présentez votre organisation, le domaine de collaboration
-                envisagé et votre projet. Notre équipe étudie chaque demande avec
-                attention.
-              </p>
-              <p className="text-grisTexte text-sm leading-relaxed">
-                Les informations transmises sont utilisées uniquement pour
-                répondre à votre demande, conformément à notre politique de
-                confidentialité.
-              </p>
-            </div>
-            <InquiryForm variant="partenariat" />
-          </div>
-
-          <div className="mt-16 p-8 bg-or/5 rounded-card border border-or/20 text-center">
-            <p className="text-grisTexte text-sm mb-4">
-              <strong className="text-nuit">Note importante :</strong> ARM GROUP
-              ne fait aucune promesse de rendement financier non vérifiée.
-              Toute collaboration est soumise à une étude sérieuse et
-              documentée.
-            </p>
-          </div>
+          <FormulairePartenariat />
         </div>
       </section>
     </>

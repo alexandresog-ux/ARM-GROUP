@@ -3,6 +3,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Button } from '@/components/Button'
 import { HeroImage } from '@/components/HeroImage'
+import { PageRenderer } from '@/components/PageRenderer'
+import { getPageBySlug } from '@/lib/sanity/pages'
 import { Building2, Users, Target, Lightbulb, ShieldCheck, Handshake } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -11,7 +13,15 @@ export const metadata: Metadata = {
   alternates: { canonical: '/a-propos' },
 }
 
-export default function APropos() {
+export const revalidate = 60
+
+export default async function APropos() {
+  const page = await getPageBySlug('a-propos').catch(() => null)
+
+  if (page) {
+    return <PageRenderer page={page} />
+  }
+
   return (
     <>
       <section className="relative section-padding overflow-hidden">

@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/Button'
 import { HeroImage } from '@/components/HeroImage'
+import { PageRenderer } from '@/components/PageRenderer'
+import { getPageBySlug } from '@/lib/sanity/pages'
 import { Globe2, Users, Target, Lightbulb, ShieldCheck, Handshake } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -10,7 +12,15 @@ export const metadata: Metadata = {
   alternates: { canonical: '/notre-vision' },
 }
 
-export default function NotreVision() {
+export const revalidate = 60
+
+export default async function NotreVision() {
+  const page = await getPageBySlug('notre-vision').catch(() => null)
+
+  if (page) {
+    return <PageRenderer page={page} />
+  }
+
   return (
     <>
       <section className="bg-nuit section-padding relative overflow-hidden">
