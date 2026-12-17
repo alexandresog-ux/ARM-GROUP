@@ -1,12 +1,5 @@
+import { CATEGORY_ORDER } from './categories'
 import type { ArticleCoverImage, ArticleSeo } from './types'
-
-const CATEGORY_ORDER = [
-  'ARM GROUP',
-  'ARM EXPRESS',
-  'ARM HARVEST',
-  'ARM ESTATE',
-  'Innovation',
-]
 
 const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
   day: 'numeric',

@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { getArticles, getArticlesFiltered } from '@/lib/sanity/articles'
 import { client } from '@/lib/sanity/client'
 import * as queries from '@/lib/sanity/queries'
+import { ARTICLE_CATEGORIES, CATEGORY_ORDER } from '@/lib/sanity/categories'
+import { articles as fallbackArticles } from '@/lib/content'
 import {
   articleBySlugQuery,
   articleCategoriesQuery,
@@ -86,6 +88,34 @@ describe('client Sanity', () => {
     await expect(getArticles()).rejects.toThrow(
       /Sanity injoignable \(liste des articles\)[\s\S]*Request timed out/,
     )
+  })
+})
+
+describe('catégories d’articles (source unique)', () => {
+  it('la liste du schéma et l’ordre canonique partagent les mêmes valeurs', () => {
+    expect(ARTICLE_CATEGORIES.map((category) => category.value)).toEqual(
+      CATEGORY_ORDER,
+    )
+  })
+
+  it('ne contient pas de doublon', () => {
+    expect(new Set(CATEGORY_ORDER).size).toBe(CATEGORY_ORDER.length)
+  })
+
+  it('couvre les 5 catégories utilisées par le contenu', () => {
+    expect(CATEGORY_ORDER).toEqual([
+      'ARM GROUP',
+      'ARM EXPRESS',
+      'ARM HARVEST',
+      'ARM ESTATE',
+      'Innovation',
+    ])
+  })
+
+  it('les articles du contenu en dur utilisent exclusivement ces catégories', () => {
+    for (const article of fallbackArticles) {
+      expect(CATEGORY_ORDER).toContain(article.category)
+    }
   })
 })
 

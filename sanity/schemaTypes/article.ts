@@ -1,12 +1,5 @@
 import { defineField, defineType } from 'sanity'
-
-export const ARTICLE_CATEGORIES = [
-  { title: 'ARM GROUP', value: 'ARM GROUP' },
-  { title: 'ARM EXPRESS', value: 'ARM EXPRESS' },
-  { title: 'ARM HARVEST', value: 'ARM HARVEST' },
-  { title: 'ARM ESTATE', value: 'ARM ESTATE' },
-  { title: 'Innovation', value: 'Innovation' },
-]
+import { ARTICLE_CATEGORIES } from '../../lib/sanity/categories'
 
 export const articleType = defineType({
   name: 'article',
