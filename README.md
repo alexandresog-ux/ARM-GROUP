@@ -234,7 +234,7 @@ Protection anti-spam, validation serveur et confirmation d'envoi réelle.
 
 ### 5.8. Administration
 
-Prévoir une interface éditoriale permettant de modifier :
+Interface éditoriale Sanity permettant de modifier :
 
 - Les contenus institutionnels.
 - Les actualités.
@@ -244,6 +244,8 @@ Prévoir une interface éditoriale permettant de modifier :
 - Les informations de contact.
 
 CMS privilégié : Sanity.
+
+**Statut :** les schémas `article`, `page` et `settings` sont en place. Six pages institutionnelles (`confidentialite`, `mentions-legales`, `notre-vision`, `a-propos`, `activites`, `devenir-partenaire`) sont rendues par `components/PageRenderer.tsx` depuis Sanity, avec **repli automatique sur le contenu en dur** si le document est absent du CMS. Initialiser les documents avec `npm run seed:pages` (dry-run par défaut, `--apply` pour écrire).
 
 ---
 
@@ -551,6 +553,8 @@ npm run build
 - `npm run test:watch` : tests en mode interactif.
 - `npm run build` : build de production.
 - `npm run optimize:images` : recompression des images lourdes de `public/images`.
+- `npm run seed:pages` : seed des 6 pages institutionnelles vers Sanity (dry-run ; `--apply` pour écrire, nécessite `SANITY_API_WRITE_TOKEN`).
+- `npm run migrate:articles` : migration des articles existants vers Sanity.
 
 Le workflow GitHub Actions (`.github/workflows/ci.yml`) exécute lint, typecheck, tests et build sur chaque push vers `main` et chaque pull request. Dependabot surveille les dépendances npm et les actions GitHub chaque semaine.
 
