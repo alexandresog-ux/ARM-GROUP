@@ -2,7 +2,7 @@
 
  Liste des éléments qui **ne peuvent pas** être produits par l'équipe IA et qui exigent une décision ou une information de la direction ARM GROUP.
 
- Dernière mise à jour : 15 décembre 2026.
+ Dernière mise à jour : 16 décembre 2026.
 
 ---
 
@@ -49,8 +49,8 @@
 
 | # | Élément | Détail | Statut |
 |---|---------|--------|--------|
-| 18 | Schémas `page` et `settings` | prévus au §5.8 du cahier des charges (contenus institutionnels et coordonnées éditables) — seul le schéma `article` est implémenté | À développer (phase P4) |
-| 19 | Édition des pages institutionnelles | les textes des pages sont actuellement en dur dans les `page.tsx` | À basculer vers Sanity |
+| 18 | Schémas `page` et `settings` | prévus au §5.8 du cahier des charges (contenus institutionnels et coordonnées éditables) — schémas `article`, `page` et `settings` implémentés (`sanity/schemaTypes/`) | ✅ Fait (schémas) — requêtes et lecteurs livrés (`lib/sanity/pages.ts`) |
+| 19 | Édition des pages institutionnelles | les textes des pages sont actuellement en dur dans les `page.tsx` ; les schémas sont prêts, la bascule reste à faire | À basculer vers Sanity |
 | 20 | Compteurs de migration d'articles | `npm run migrate:articles` — à exécuter une fois avec `SANITY_API_WRITE_TOKEN` si pas déjà fait | À vérifier |
 
 ## 6. Architecture et structure (écart au README §7)
