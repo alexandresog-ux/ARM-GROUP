@@ -614,7 +614,7 @@ Les modifications doivent être validées avant leur intégration dans la branch
 | Design system | Développé (tokens, typographies, composants de base) |
 | Frontend | 13 pages implémentées |
 | Backend | API contact / partenariat / revalidate / health |
-| CMS | Sanity configuré — schéma `article` ; schémas `page` et `settings` à venir (P4) |
+| CMS | Sanity configuré — schémas `article`, `page` et `settings` ; bascule des pages institutionnelles à venir (P4) |
 | Tests | 9 fichiers Vitest (lint, typecheck, tests, build en CI) |
 | Déploiement | Netlify configuré (`netlify.toml`), CI GitHub Actions active |
 | Points restants | `docs/a-completer.md` |
