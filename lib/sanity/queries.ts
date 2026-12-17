@@ -1,5 +1,7 @@
 import { groq } from 'next-sanity'
 
+const publishedClause = `dateTime(publishedAt) <= dateTime(now())`
+
 const articleFields = `
   _id,
   title,
@@ -13,15 +15,15 @@ const articleFields = `
   seo { metaTitle, metaDescription, ogImage { ..., alt } }
 `
 
-export const articlesQuery = groq`*[_type == "article" && defined(slug.current)] | order(publishedAt desc) { ${articleFields} }`
+export const articlesQuery = groq`*[_type == "article" && defined(slug.current) && ${publishedClause}] | order(publishedAt desc) { ${articleFields} }`
 
-export const latestArticlesQuery = groq`*[_type == "article" && defined(slug.current)] | order(publishedAt desc)[0...$limit] { ${articleFields} }`
+export const latestArticlesQuery = groq`*[_type == "article" && defined(slug.current) && ${publishedClause}] | order(publishedAt desc)[0...$limit] { ${articleFields} }`
 
-export const articleBySlugQuery = groq`*[_type == "article" && slug.current == $slug][0] { ${articleFields} }`
+export const articleBySlugQuery = groq`*[_type == "article" && slug.current == $slug && ${publishedClause}][0] { ${articleFields} }`
 
-export const articleSlugsQuery = groq`*[_type == "article" && defined(slug.current)][].slug.current`
+export const articleSlugsQuery = groq`*[_type == "article" && defined(slug.current) && ${publishedClause}][].slug.current`
 
-export const articleCategoriesQuery = groq`array::unique(*[_type == "article" && defined(category)].category)`
+export const articleCategoriesQuery = groq`array::unique(*[_type == "article" && defined(category) && ${publishedClause}].category)`
 
 const articleListFields = `
   _id,
@@ -34,6 +36,7 @@ const articleListFields = `
 `
 
 const articleFilterClause = `defined(slug.current) &&
+  ${publishedClause} &&
   ($pattern == "" || title match $pattern || excerpt match $pattern) &&
   ($categorie == "" || category == $categorie)`
 
@@ -41,7 +44,7 @@ export const articlesFilteredQuery = groq`*[_type == "article" && ${articleFilte
 
 export const articlesCountQuery = groq`count(*[_type == "article" && ${articleFilterClause}])`
 
-export const sitemapArticlesQuery = groq`*[_type == "article" && defined(slug.current)] | order(publishedAt desc) { "slug": slug.current, publishedAt, _updatedAt }`
+export const sitemapArticlesQuery = groq`*[_type == "article" && defined(slug.current) && ${publishedClause}] | order(publishedAt desc) { "slug": slug.current, publishedAt, _updatedAt }`
 
 const pageFields = `
   _id,

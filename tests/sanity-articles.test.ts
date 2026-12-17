@@ -1,6 +1,17 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { getArticles, getArticlesFiltered } from '@/lib/sanity/articles'
 import { client } from '@/lib/sanity/client'
+import * as queries from '@/lib/sanity/queries'
+import {
+  articleBySlugQuery,
+  articleCategoriesQuery,
+  articleSlugsQuery,
+  articlesCountQuery,
+  articlesFilteredQuery,
+  articlesQuery,
+  latestArticlesQuery,
+  sitemapArticlesQuery,
+} from '@/lib/sanity/queries'
 import {
   formatArticleDate,
   formatSanityError,
@@ -74,6 +85,38 @@ describe('client Sanity', () => {
 
     await expect(getArticles()).rejects.toThrow(
       /Sanity injoignable \(liste des articles\)[\s\S]*Request timed out/,
+    )
+  })
+})
+
+describe('filtrage des articles non publiés', () => {
+  const clause = 'dateTime(publishedAt) <= dateTime(now())'
+
+  const articleQueries: Array<[string, string]> = [
+    ['articlesQuery', articlesQuery],
+    ['latestArticlesQuery', latestArticlesQuery],
+    ['articleBySlugQuery', articleBySlugQuery],
+    ['articleSlugsQuery', articleSlugsQuery],
+    ['articleCategoriesQuery', articleCategoriesQuery],
+    ['articlesFilteredQuery', articlesFilteredQuery],
+    ['articlesCountQuery', articlesCountQuery],
+    ['sitemapArticlesQuery', sitemapArticlesQuery],
+  ]
+
+  it.each(articleQueries)(
+    '%s exclut les articles programmés (publishedAt futur)',
+    (_name, query) => {
+      expect(query).toContain(clause)
+    },
+  )
+
+  it('couvre toutes les requêtes articles exportées (nouvelle requête = test à mettre à jour)', () => {
+    const exportedNames = Object.keys(queries).filter((name) =>
+      name.toLowerCase().includes('article'),
+    )
+
+    expect(exportedNames.sort()).toEqual(
+      articleQueries.map(([name]) => name).sort(),
     )
   })
 })
