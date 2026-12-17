@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { PageRenderer } from '@/components/PageRenderer'
 import { siteSettings } from '@/lib/content'
+import { getPageBySlug } from '@/lib/sanity/pages'
 
 export const metadata: Metadata = {
   title: 'Mentions légales',
@@ -8,7 +10,15 @@ export const metadata: Metadata = {
   alternates: { canonical: '/mentions-legales' },
 }
 
-export default function MentionsLegales() {
+export const revalidate = 60
+
+export default async function MentionsLegales() {
+  const page = await getPageBySlug('mentions-legales').catch(() => null)
+
+  if (page) {
+    return <PageRenderer page={page} />
+  }
+
   return (
     <>
       <section className="bg-nuit section-padding">

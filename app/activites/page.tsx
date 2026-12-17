@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { ActivityCard } from '@/components/ActivityCard'
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/Reveal'
 import { HeroImage } from '@/components/HeroImage'
+import { PageRenderer } from '@/components/PageRenderer'
+import { getPageBySlug } from '@/lib/sanity/pages'
 import { Truck, Wheat, Building } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -10,7 +12,15 @@ export const metadata: Metadata = {
   alternates: { canonical: '/activites' },
 }
 
-export default function Activites() {
+export const revalidate = 60
+
+export default async function Activites() {
+  const page = await getPageBySlug('activites').catch(() => null)
+
+  if (page) {
+    return <PageRenderer page={page} />
+  }
+
   return (
     <>
       <section className="bg-nuit section-padding relative overflow-hidden">
