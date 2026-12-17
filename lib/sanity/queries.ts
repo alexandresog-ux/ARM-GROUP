@@ -42,3 +42,31 @@ export const articlesFilteredQuery = groq`*[_type == "article" && ${articleFilte
 export const articlesCountQuery = groq`count(*[_type == "article" && ${articleFilterClause}])`
 
 export const sitemapArticlesQuery = groq`*[_type == "article" && defined(slug.current)] | order(publishedAt desc) { "slug": slug.current, publishedAt, _updatedAt }`
+
+const pageFields = `
+  _id,
+  title,
+  "slug": slug.current,
+  intro,
+  sections[] {
+    key,
+    eyebrow,
+    heading,
+    body
+  },
+  seo { metaTitle, metaDescription, ogImage { ..., alt } }
+`
+
+export const settingsQuery = groq`*[_type == "settings"] | order(_updatedAt desc)[0] {
+  _id,
+  name,
+  signature,
+  baseline,
+  contact { email, partnershipEmail, phone, address, addressCountry },
+  social { linkedin, x, instagram },
+  armExpress { androidUrl, apkUrl }
+}`
+
+export const pageBySlugQuery = groq`*[_type == "page" && slug.current == $slug][0] { ${pageFields} }`
+
+export const pageSlugsQuery = groq`*[_type == "page" && defined(slug.current)][].slug.current`
