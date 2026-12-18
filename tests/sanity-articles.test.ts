@@ -15,7 +15,9 @@ import {
   sitemapArticlesQuery,
 } from '@/lib/sanity/queries'
 import {
+  articleEditorialStatus,
   formatArticleDate,
+  formatArticleEditorialStatus,
   formatSanityError,
   getOgImageSource,
   sortArticleCategories,
@@ -65,6 +67,29 @@ describe('article-utils', () => {
     const error = formatSanityError('liste', new Error('timeout'))
     expect(error.message).toContain('Sanity injoignable (liste)')
     expect(error.message).toContain('timeout')
+  })
+
+  const now = new Date('2026-12-17T12:00:00.000Z')
+
+  it('classe les articles en brouillon, programmé ou publié', () => {
+    expect(articleEditorialStatus(undefined, now)).toBe('brouillon')
+    expect(articleEditorialStatus(null, now)).toBe('brouillon')
+    expect(articleEditorialStatus('invalide', now)).toBe('brouillon')
+    expect(articleEditorialStatus('2026-12-18T09:00:00.000Z', now)).toBe(
+      'programme',
+    )
+    expect(articleEditorialStatus('2026-12-17T11:59:59.000Z', now)).toBe(
+      'publie',
+    )
+    expect(articleEditorialStatus('2026-12-17T12:00:00.000Z', now)).toBe(
+      'publie',
+    )
+  })
+
+  it('libelle les statuts en français pour le Studio', () => {
+    expect(formatArticleEditorialStatus('brouillon')).toBe('Brouillon')
+    expect(formatArticleEditorialStatus('programme')).toBe('Programmé')
+    expect(formatArticleEditorialStatus('publie')).toBe('Publié')
   })
 })
 
