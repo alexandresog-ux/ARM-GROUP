@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import type { z } from 'zod'
+import { submitLead } from '@/lib/leads'
 
 const WINDOW_MS = 10 * 60 * 1000
 const MAX_REQUESTS = 5
@@ -105,6 +106,25 @@ export async function handleInquiry<T extends z.ZodType>(
       `[${kind}] demande reçue — ${String(data.name)} <${String(data.email)}>`,
     )
   }
+
+  const optional = (value: unknown): string | undefined => {
+    const text = typeof value === 'string' ? value.trim() : ''
+    return text.length > 0 ? text : undefined
+  }
+
+  await submitLead({
+    kind,
+    name: String(data.name ?? ''),
+    organisation: String(data.organisation ?? ''),
+    email: String(data.email ?? ''),
+    phone: optional(data.phone),
+    subject: optional(data.subject),
+    activity: optional(data.activity),
+    collaboration: optional(data.collaboration),
+    message: String(data.message ?? ''),
+    consent: data.consent === true,
+    origin: optional(request.headers.get('referer'))?.slice(0, 500),
+  })
 
   return NextResponse.json({ ok: true })
 }

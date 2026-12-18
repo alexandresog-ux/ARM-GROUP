@@ -232,6 +232,8 @@ Formulaire comprenant :
 
 Protection anti-spam, validation serveur et confirmation d'envoi réelle.
 
+Chaque demande acceptée est notifiée par email (`CONTACT_TO_EMAIL`) **et** enregistrée comme document `lead` dans le dataset Sanity privé `SANITY_LEADS_DATASET` (jamais dans `production`, qui est public). Export CSV pour le CRM : `GET /api/leads/export` protégé par `LEADS_EXPORT_SECRET` — voir `docs/exploitation.md` §6.
+
 ### 5.8. Administration
 
 Interface éditoriale Sanity permettant de modifier :
@@ -483,6 +485,8 @@ NEXT_PUBLIC_SANITY_API_VERSION=
 SANITY_API_READ_TOKEN=
 SANITY_API_WRITE_TOKEN=
 SANITY_REVALIDATE_SECRET=
+SANITY_LEADS_DATASET=
+LEADS_EXPORT_SECRET=
 
 RESEND_API_KEY=
 CONTACT_TO_EMAIL=

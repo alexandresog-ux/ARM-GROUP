@@ -41,6 +41,7 @@ function jsonRequest(payload: unknown, ip: string): Request {
 
 beforeEach(() => {
   vi.spyOn(console, 'log').mockImplementation(() => {})
+  vi.spyOn(console, 'warn').mockImplementation(() => {})
 })
 
 afterEach(() => {

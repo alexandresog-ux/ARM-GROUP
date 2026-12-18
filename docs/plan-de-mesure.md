@@ -42,7 +42,7 @@ Implémentation : `components/Analytics.tsx` charge GA4 si `NEXT_PUBLIC_GA_ID` e
 | Trafic | Google Analytics 4 | compte ARM GROUP |
 | Référencement | Google Search Console | domaine vérifié (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`) |
 | Performance | PageSpeed Insights / CrUX | public |
-| Leads | boîte `CONTACT_TO_EMAIL` (ReSend) | boîte partagée |
+| Leads | boîte `CONTACT_TO_EMAIL` (ReSend) + dataset Sanity privé `SANITY_LEADS_DATASET` | boîte partagée + export CSV (`docs/exploitation.md` §6) |
 | Disponibilité | `/api/health` + moniteur externe | BetterStack / UptimeRobot |
 | CMS | Sanity Studio (`/studio`) | équipe éditoriale |
 
@@ -63,4 +63,4 @@ Implémentation : `components/Analytics.tsx` charge GA4 si `NEXT_PUBLIC_GA_ID` e
 1. GA4 : tableau de bord « ARM GROUP — Acquisition » (sessions, sources, pages).
 2. GA4 : tableau « Leads » (événements `generate_lead` par type).
 3. Search Console : rapports « Performances » et « Couverture ».
-4. Export mensuel des leads (CSV depuis la boîte email) archivé dans le dossier direction.
+4. Export mensuel des leads : `GET /api/leads/export` (CSV, secret `LEADS_EXPORT_SECRET`) archivé dans le dossier direction.
