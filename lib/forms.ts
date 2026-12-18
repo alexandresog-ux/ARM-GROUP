@@ -1,24 +1,7 @@
 import { NextResponse } from 'next/server'
 import type { z } from 'zod'
 import { submitLead } from '@/lib/leads'
-
-const WINDOW_MS = 10 * 60 * 1000
-const MAX_REQUESTS = 5
-const submissions = new Map<string, number[]>()
-
-function isRateLimited(key: string): boolean {
-  const now = Date.now()
-  const recent = (submissions.get(key) || []).filter((t) => now - t < WINDOW_MS)
-
-  if (recent.length >= MAX_REQUESTS) {
-    submissions.set(key, recent)
-    return true
-  }
-
-  recent.push(now)
-  submissions.set(key, recent)
-  return false
-}
+import { isRateLimited } from '@/lib/rate-limit'
 
 export async function handleInquiry<T extends z.ZodType>(
   request: Request,
@@ -31,7 +14,7 @@ export async function handleInquiry<T extends z.ZodType>(
     request.headers.get('x-real-ip') ||
     'unknown'
 
-  if (isRateLimited(`${kind}:${ip}`)) {
+  if (await isRateLimited(`${kind}:${ip}`)) {
     return NextResponse.json(
       { error: 'Trop de demandes envoyées. Veuillez réessayer dans quelques minutes.' },
       { status: 429 },

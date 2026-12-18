@@ -465,16 +465,19 @@ Objectifs :
 ## 11. SÉCURITÉ
 
 - Validation des données.
-- Protection anti-spam.
+- Protection anti-spam (honeypot + validation Zod côté serveur).
+- Rate limiting persistant : 5 demandes / 10 min / IP et type, sur Netlify Blobs (`lib/rate-limit.ts`).
+- En-têtes HTTP : HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` (`next.config.js`).
+- Content-Security-Policy avec nonce et `strict-dynamic` (`middleware.ts`), bascule Report-Only via `CSP_REPORT_ONLY`.
 - Variables d'environnement.
 - Secrets non exposés au frontend.
 - Validation serveur.
-- Protection des API.
+- Protection des API (rate limit + secret d'export CSV).
 - HTTPS en production.
 - Gestion des erreurs.
 - Sauvegardes adaptées.
 
-Ne jamais placer de clés secrètes dans le dépôt Git.
+Ne jamais placer de clés secrètes dans le dépôt Git. État de `npm audit` : `docs/exploitation.md` §4.
 
 ---
 
@@ -617,7 +620,7 @@ Les modifications doivent être validées avant leur intégration dans la branch
 
 ## 16. ÉTAT DU PROJET
 
-**Statut : développement en cours (phase P1 → P3).**
+**Statut : développement en cours (P1 → P4 livrés, P5 — sécurité — engagé).**
 
 | Élément | État |
 |---|---|
@@ -629,9 +632,11 @@ Les modifications doivent être validées avant leur intégration dans la branch
 | Architecture technique | Initialisée (Next.js 15, App Router, TypeScript strict) |
 | Design system | Développé (tokens, typographies, composants de base) |
 | Frontend | 13 pages implémentées |
-| Backend | API contact / partenariat / revalidate / health |
-| CMS | Sanity configuré — schémas `article`, `page` et `settings` ; bascule des pages institutionnelles à venir (P4) |
-| Tests | 9 fichiers Vitest (lint, typecheck, tests, build en CI) |
+| Backend | API contact / partenariat / revalidate / health / export CSV des leads |
+| CMS | Sanity : schémas `article`, `page`, `settings` ; 6 pages institutionnelles basculées (repli sur l'en dur) ; tableau de bord éditorial dans `/studio` |
+| Leads | Notification email + stockage dataset privé + export CSV (`docs/exploitation.md` §6) |
+| Sécurité | En-têtes HTTP, CSP à nonces, rate limit sur Netlify Blobs (`docs/exploitation.md` §7) |
+| Tests | 16 fichiers Vitest — 132 tests (lint, typecheck, tests, build en CI) |
 | Déploiement | Netlify configuré (`netlify.toml`), CI GitHub Actions active |
 | Points restants | `docs/a-completer.md` |
 

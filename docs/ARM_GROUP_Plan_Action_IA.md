@@ -2,7 +2,7 @@
 
 Audit réalisé par l'**Équipe IA d'excellence** (11 rôles) le 15 décembre 2026, puis validation et exécution.
 
-**Statut global : P0, P1, P2, P3 exécutés. P4.1 à P4.4 exécutés (bascule des pages institutionnelles, tableau de bord éditorial, leads + export CSV). P5 en attente.**
+**Statut global : P0, P1, P2, P3 exécutés. P4.1 à P4.4 exécutés (bascule des pages institutionnelles, tableau de bord éditorial, leads + export CSV). P5 engagé : rate limit persistant (Netlify Blobs), CSP à nonces et audit de dépendances traités ; reste P5.1 à P5.4 et P5.6.**
 
 Chaque item indique le rôle responsable et l'état d'avancement.
 
@@ -15,7 +15,7 @@ Chaque item indique le rôle responsable et l'état d'avancement.
 | P0.1a | JSON-LD : `Dakar/SN` → `Bénin` (`addressCountry: 'BJ'`) | Expert Métier / Développeur | ✅ Fait — `lib/structured-data.ts` |
 | P0.1b | Téléphone `+229 00 00 00 00` → retiré tant que non validé (masqué dans footer et mentions légales) | Expert Métier | ✅ Fait — `lib/content.ts` (à renseigner : `docs/a-completer.md` §1) |
 | P0.1c | Fallback email : en production sans `RESEND_API_KEY` → erreur 503 explicite au lieu d'un faux 200 | Architecte / Développeur | ✅ Fait — `lib/forms.ts` |
-| P0.1d | Rate limit persistant (Redis / Upstash) | Architecte Solution | ⏳ Reporté — documenté (`docs/exploitation.md` §6) |
+| P0.1d | Rate limit persistant (Redis / Upstash) | Architecte Solution | ✅ Fait — Netlify Blobs (`lib/rate-limit.ts`), `docs/exploitation.md` §7 |
 | P0.2a | Liens ARM EXPRESS `href="#"` → variables d'environnement + état « à venir » honnête | Développeur | ✅ Fait — `app/activites/arm-express/page.tsx` |
 | P0.2b | QR code : textuel en attendant l'image officielle | Expert Métier | ✅ Fait (mention explicite) |
 | P0.2c | Réseaux sociaux `href="#"` → masqués tant que `NEXT_PUBLIC_*_URL` non renseignées | Développeur | ✅ Fait — `components/Footer.tsx` |
@@ -60,7 +60,7 @@ Chaque item indique le rôle responsable et l'état d'avancement.
 | P3.6 | Docs : `docs/a-completer.md`, `docs/exploitation.md`, `docs/plan-de-mesure.md` | PM / Chercheur | ✅ Fait |
 | P3.7 | `build.log` obsolète | Développeur | ✅ Supprimé (déjà gitignoré) |
 | P3.8 | CI : cache npm | Architecte | ✅ Déjà en place (`ci.yml`) |
-| P3.9 | Rate limiting persistant (reprise de P0.1d) | Architecte | ⏳ Reporté |
+| P3.9 | Rate limiting persistant (reprise de P0.1d) | Architecte | ✅ Fait — Netlify Blobs (`lib/rate-limit.ts`) |
 
 ---
 
@@ -83,7 +83,7 @@ Chaque item indique le rôle responsable et l'état d'avancement.
 | P5.2 | Composant `Logo` officiel + dossier `public/assets/` par entité | UX/UI | ⏳ Nécessite le fichier logo |
 | P5.3 | Design system complet (boutons, cards, grilles) | UX/UI | ⏳ Tokens Harvest/Estate déjà ajoutés au `tailwind.config.ts` |
 | P5.4 | Harnais Playwright + tests de composants | Développeur / Qualité | ⏳ À faire |
-| P5.5 | CSP avec nonces | Cybersécurité | ⏳ À faire |
+| P5.5 | CSP avec nonces | Cybersécurité | ✅ Fait — `middleware.ts` (nonce + `strict-dynamic`, Report-Only via `CSP_REPORT_ONLY`), test `tests/security-headers.test.ts` |
 | P5.6 | Passer heroes en `next/image` (reprise P1.2) | Développeur | ⏳ À faire |
 
 ---

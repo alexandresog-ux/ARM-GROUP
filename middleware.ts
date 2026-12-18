@@ -1,8 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
-const REPORT_ONLY = process.env.CSP_REPORT_ONLY === 'true'
-
 export function middleware(request: NextRequest) {
+  const reportOnly = process.env.CSP_REPORT_ONLY === 'true'
   const nonce = btoa(crypto.randomUUID())
 
   const csp = [
@@ -32,7 +31,7 @@ export function middleware(request: NextRequest) {
 
   const response = NextResponse.next({ request: { headers: requestHeaders } })
   response.headers.set(
-    REPORT_ONLY ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy',
+    reportOnly ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy',
     csp,
   )
 
