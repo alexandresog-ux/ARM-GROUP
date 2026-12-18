@@ -14,6 +14,7 @@ import {
 } from '@/lib/sanity/article-utils'
 import { PortableTextBody } from '@/components/PortableTextBody'
 import { Breadcrumb } from '@/components/Breadcrumb'
+import { HeroImage } from '@/components/HeroImage'
 import { JsonLd } from '@/components/JsonLd'
 import { articleSchema, breadcrumbSchema } from '@/lib/structured-data'
 import { CalendarDays, Share2 } from 'lucide-react'
@@ -96,11 +97,9 @@ export default async function ArticlePage({ params }: PageProps) {
       />
 
       <section className="relative section-padding overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-40"
-          style={{
-            backgroundImage: `url('${urlFor(article.coverImage, 1600)}')`,
-          }}
+        <HeroImage
+          src={urlFor(article.coverImage, 1600)}
+          className="opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-nuit via-nuit/80 to-transparent" />
         <div className="container-max relative z-10">
@@ -139,7 +138,6 @@ export default async function ArticlePage({ params }: PageProps) {
                 fill
                 sizes="(max-width: 768px) 100vw, 768px"
                 className="object-cover"
-                priority
               />
             </div>
             <PortableTextBody value={article.body} />

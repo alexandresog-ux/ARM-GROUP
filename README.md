@@ -557,6 +557,7 @@ http://localhost:3000
 npm run lint
 npm run typecheck
 npm test
+npm run test:ct
 npm run build
 ```
 
@@ -566,14 +567,17 @@ npm run build
 - `npm run typecheck` : vérification TypeScript sans émission.
 - `npm test` : tests Vitest des schémas Zod et des routes API.
 - `npm run test:watch` : tests en mode interactif.
+- `npm run test:ct` : tests de composants Playwright (`tests-ct/`, montés via `playwright/index.html` + Vite). Nécessite un Chromium installé une fois : `npx playwright install chromium`.
 - `npm run build` : build de production.
 - `npm run optimize:images` : recompression des images lourdes de `public/images`.
 - `npm run seed:pages` : seed des 6 pages institutionnelles vers Sanity (dry-run ; `--apply` pour écrire, nécessite `SANITY_API_WRITE_TOKEN`).
 - `npm run migrate:articles` : migration des articles existants vers Sanity.
 
-Le workflow GitHub Actions (`.github/workflows/ci.yml`) exécute lint, typecheck, tests et build sur chaque push vers `main` et chaque pull request. Dependabot surveille les dépendances npm et les actions GitHub chaque semaine.
+Le workflow GitHub Actions (`.github/workflows/ci.yml`) exécute lint, typecheck, tests et build dans le job `quality`, puis les tests de composants Playwright dans le job `component-tests`, sur chaque push vers `main` et chaque pull request. Dependabot surveille les dépendances npm et les actions GitHub chaque semaine.
 
-Pour ajouter un test, créer un fichier `tests/*.test.ts` puis lancer `npm test`.
+Pour ajouter un test unitaire, créer un fichier `tests/*.test.ts` puis lancer `npm test`. Pour ajouter un test de composant, créer un fichier `tests-ct/*.spec.tsx` puis lancer `npm run test:ct`.
+
+> Note : `@playwright/test` et `@playwright/experimental-ct-react` doivent rester sur **la même version** (actuellement 1.62.1). Une désynchronisation charge deux noyaux Playwright différents et fait hanguer le runner au build Vite.
 
 ---
 
@@ -636,7 +640,7 @@ Les modifications doivent être validées avant leur intégration dans la branch
 | CMS | Sanity : schémas `article`, `page`, `settings` ; 6 pages institutionnelles basculées (repli sur l'en dur) ; tableau de bord éditorial dans `/studio` |
 | Leads | Notification email + stockage dataset privé + export CSV (`docs/exploitation.md` §6) |
 | Sécurité | En-têtes HTTP, CSP à nonces, rate limit sur Netlify Blobs (`docs/exploitation.md` §7) |
-| Tests | 16 fichiers Vitest — 132 tests (lint, typecheck, tests, build en CI) |
+| Tests | 16 fichiers Vitest — 132 tests + 10 tests de composants Playwright `tests-ct/` (lint, typecheck, tests, build, tests de composants en CI) |
 | Déploiement | Netlify configuré (`netlify.toml`), CI GitHub Actions active |
 | Points restants | `docs/a-completer.md` |
 
