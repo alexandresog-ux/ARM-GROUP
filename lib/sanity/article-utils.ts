@@ -1,12 +1,5 @@
+import { CATEGORY_ORDER } from './categories'
 import type { ArticleCoverImage, ArticleSeo } from './types'
-
-const CATEGORY_ORDER = [
-  'ARM GROUP',
-  'ARM EXPRESS',
-  'ARM HARVEST',
-  'ARM ESTATE',
-  'Innovation',
-]
 
 const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
   day: 'numeric',
@@ -43,4 +36,30 @@ export function formatSanityError(context: string, error: unknown): Error {
   return new Error(
     `Sanity injoignable (${context}). Vérifiez NEXT_PUBLIC_SANITY_PROJECT_ID, NEXT_PUBLIC_SANITY_DATASET et la connectivité réseau. Détail : ${detail}`,
   )
+}
+
+export type ArticleEditorialStatus = 'brouillon' | 'programme' | 'publie'
+
+export function articleEditorialStatus(
+  publishedAt: string | undefined | null,
+  now: Date = new Date(),
+): ArticleEditorialStatus {
+  if (!publishedAt) return 'brouillon'
+
+  const date = new Date(publishedAt)
+  if (Number.isNaN(date.getTime())) return 'brouillon'
+
+  return date.getTime() > now.getTime() ? 'programme' : 'publie'
+}
+
+const STATUS_LABELS: Record<ArticleEditorialStatus, string> = {
+  brouillon: 'Brouillon',
+  programme: 'Programmé',
+  publie: 'Publié',
+}
+
+export function formatArticleEditorialStatus(
+  status: ArticleEditorialStatus,
+): string {
+  return STATUS_LABELS[status]
 }
