@@ -2,7 +2,7 @@
 
  Liste des éléments qui **ne peuvent pas** être produits par l'équipe IA et qui exigent une décision ou une information de la direction ARM GROUP.
 
- Dernière mise à jour : 16 décembre 2026.
+ Dernière mise à jour : 18 décembre 2026.
 
 ---
 
@@ -79,6 +79,20 @@
 | 30 | Mentions légales complètes | En attente des points 1 à 3 |
 | 31 | Consentement cookies / bandeau GA4 | À mettre en place **avant** d'activer `NEXT_PUBLIC_GA_ID` (RGPD) |
 | 32 | Registre des traitements / DPO | À définir si le groupe est soumis au texte béninois sur les données personnelles |
+
+---
+
+## 9. Leads et export CRM
+
+| # | Élément | Détail | Statut |
+|---|--------|--------|--------|
+| 33 | Dataset privé des leads | `npx sanity dataset create leads --visibility private` — **ne jamais** écrire les leads dans `production` (dataset public) | À faire |
+| 34 | `SANITY_API_WRITE_TOKEN` | token de projet avec portée d'écriture, posé dans Netlify | À renseigner |
+| 35 | `SANITY_LEADS_DATASET` | valeur `leads` dans Netlify | À renseigner |
+| 36 | `LEADS_EXPORT_SECRET` | secret long aléatoire pour `GET /api/leads/export` | À générer |
+| 37 | Export CSV mensuel | voir `docs/exploitation.md` §6 — import dans le CRM choisi | À planifier |
+
+> Tant que les points 33 à 36 sont absents, les demandes sont **bien envoyées par email** mais **non stockées** (avertissement `[leads] Stockage désactivé…` dans les logs).
 
 ---
 
