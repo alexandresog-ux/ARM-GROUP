@@ -66,9 +66,9 @@
 
 | # | Élément | Statut |
 |---|--------|--------|
-| 25 | Rate limiting persistant | Le compteur est en mémoire : efficace en local, **inefficace sur serverless** (Netlify/Vercel isolent les instances). Prévoir Upstash Redis ou l'auto-protection du WAF |
-| 26 | Content-Security-Policy | Non implémentée (risque de casser les scripts inline Next). À ajouter avec des nonces |
-| 27 | `npm audit` | 26 vulnérabilités signalées dans l'arbre de dépendances → à examiner (`npm audit`) |
+| 25 | Rate limiting persistant | ✅ Fait — `lib/rate-limit.ts` sur Netlify Blobs (store `rate-limit`, cohérence forte, repli mémoire en dev) ; à vérifier en production (6ᵉ requête en `429`) |
+| 26 | Content-Security-Policy | ✅ Fait — CSP avec nonce + `strict-dynamic` dans `middleware.ts` (depuis P3), bascule Report-Only via `CSP_REPORT_ONLY` ; test `tests/security-headers.test.ts` |
+| 27 | `npm audit` | 26 vulnérations (19 modérées, 7 hautes) : corrigeables **uniquement** par `sanity` 4→7 et `next-sanity` 11→13 (majeures) → décision à valider (`docs/exploitation.md` §4) |
 | 28 | Tests E2E (Playwright) | Non installés — à ajouter pour les parcours contact et actualités |
 | 29 | Tests des composants (Header, InquiryForm) | Non couverts |
 
