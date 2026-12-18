@@ -11,6 +11,7 @@ export default defineConfig({
     },
   },
   test: {
+    include: ['tests/**/*.{test,spec}.{ts,tsx}'],
     environment: 'node',
     env: {
       NEXT_PUBLIC_SANITY_PROJECT_ID: 'test-project',
