@@ -1,8 +1,23 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { getArticles, getArticlesFiltered } from '@/lib/sanity/articles'
 import { client } from '@/lib/sanity/client'
+import * as queries from '@/lib/sanity/queries'
+import { ARTICLE_CATEGORIES, CATEGORY_ORDER } from '@/lib/sanity/categories'
+import { articles as fallbackArticles } from '@/lib/content'
 import {
+  articleBySlugQuery,
+  articleCategoriesQuery,
+  articleSlugsQuery,
+  articlesCountQuery,
+  articlesFilteredQuery,
+  articlesQuery,
+  latestArticlesQuery,
+  sitemapArticlesQuery,
+} from '@/lib/sanity/queries'
+import {
+  articleEditorialStatus,
   formatArticleDate,
+  formatArticleEditorialStatus,
   formatSanityError,
   getOgImageSource,
   sortArticleCategories,
@@ -53,6 +68,29 @@ describe('article-utils', () => {
     expect(error.message).toContain('Sanity injoignable (liste)')
     expect(error.message).toContain('timeout')
   })
+
+  const now = new Date('2026-12-17T12:00:00.000Z')
+
+  it('classe les articles en brouillon, programmé ou publié', () => {
+    expect(articleEditorialStatus(undefined, now)).toBe('brouillon')
+    expect(articleEditorialStatus(null, now)).toBe('brouillon')
+    expect(articleEditorialStatus('invalide', now)).toBe('brouillon')
+    expect(articleEditorialStatus('2026-12-18T09:00:00.000Z', now)).toBe(
+      'programme',
+    )
+    expect(articleEditorialStatus('2026-12-17T11:59:59.000Z', now)).toBe(
+      'publie',
+    )
+    expect(articleEditorialStatus('2026-12-17T12:00:00.000Z', now)).toBe(
+      'publie',
+    )
+  })
+
+  it('libelle les statuts en français pour le Studio', () => {
+    expect(formatArticleEditorialStatus('brouillon')).toBe('Brouillon')
+    expect(formatArticleEditorialStatus('programme')).toBe('Programmé')
+    expect(formatArticleEditorialStatus('publie')).toBe('Publié')
+  })
 })
 
 describe('client Sanity', () => {
@@ -74,6 +112,66 @@ describe('client Sanity', () => {
 
     await expect(getArticles()).rejects.toThrow(
       /Sanity injoignable \(liste des articles\)[\s\S]*Request timed out/,
+    )
+  })
+})
+
+describe('catégories d’articles (source unique)', () => {
+  it('la liste du schéma et l’ordre canonique partagent les mêmes valeurs', () => {
+    expect(ARTICLE_CATEGORIES.map((category) => category.value)).toEqual(
+      CATEGORY_ORDER,
+    )
+  })
+
+  it('ne contient pas de doublon', () => {
+    expect(new Set(CATEGORY_ORDER).size).toBe(CATEGORY_ORDER.length)
+  })
+
+  it('couvre les 5 catégories utilisées par le contenu', () => {
+    expect(CATEGORY_ORDER).toEqual([
+      'ARM GROUP',
+      'ARM EXPRESS',
+      'ARM HARVEST',
+      'ARM ESTATE',
+      'Innovation',
+    ])
+  })
+
+  it('les articles du contenu en dur utilisent exclusivement ces catégories', () => {
+    for (const article of fallbackArticles) {
+      expect(CATEGORY_ORDER).toContain(article.category)
+    }
+  })
+})
+
+describe('filtrage des articles non publiés', () => {
+  const clause = 'dateTime(publishedAt) <= dateTime(now())'
+
+  const articleQueries: Array<[string, string]> = [
+    ['articlesQuery', articlesQuery],
+    ['latestArticlesQuery', latestArticlesQuery],
+    ['articleBySlugQuery', articleBySlugQuery],
+    ['articleSlugsQuery', articleSlugsQuery],
+    ['articleCategoriesQuery', articleCategoriesQuery],
+    ['articlesFilteredQuery', articlesFilteredQuery],
+    ['articlesCountQuery', articlesCountQuery],
+    ['sitemapArticlesQuery', sitemapArticlesQuery],
+  ]
+
+  it.each(articleQueries)(
+    '%s exclut les articles programmés (publishedAt futur)',
+    (_name, query) => {
+      expect(query).toContain(clause)
+    },
+  )
+
+  it('couvre toutes les requêtes articles exportées (nouvelle requête = test à mettre à jour)', () => {
+    const exportedNames = Object.keys(queries).filter((name) =>
+      name.toLowerCase().includes('article'),
+    )
+
+    expect(exportedNames.sort()).toEqual(
+      articleQueries.map(([name]) => name).sort(),
     )
   })
 })

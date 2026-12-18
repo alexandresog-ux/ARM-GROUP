@@ -247,6 +247,14 @@ CMS privilégié : Sanity.
 
 **Statut :** les schémas `article`, `page` et `settings` sont en place. Six pages institutionnelles (`confidentialite`, `mentions-legales`, `notre-vision`, `a-propos`, `activites`, `devenir-partenaire`) sont rendues par `components/PageRenderer.tsx` depuis Sanity, avec **repli automatique sur le contenu en dur** si le document est absent du CMS. Initialiser les documents avec `npm run seed:pages` (dry-run par défaut, `--apply` pour écrire).
 
+**Tableau de bord éditorial** (`sanity/structure.ts`, branche de gauche du Studio) :
+
+- **Articles** → *Tous les articles*, puis les vues **Brouillons** (sans `publishedAt`), **Programmés** (`publishedAt` futur, exclus du front) et **Publiés** ; ensuite une vue par catégorie (source unique `lib/sanity/categories.ts` via `ARTICLE_CATEGORIES`).
+- Tri par date de publication décroissante sur toutes les vues d'articles.
+- Le statut (Brouillon / Programmé / Publié) est affiché dans la liste des articles (`sanity/schemaTypes/article.ts`).
+- **Pages institutionnelles** : liste des documents `page`.
+- **Paramètres du site** : document unique `settings`.
+
 ---
 
 ## 6. STACK TECHNIQUE

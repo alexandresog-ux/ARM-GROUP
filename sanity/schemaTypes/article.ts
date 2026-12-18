@@ -1,12 +1,9 @@
 import { defineField, defineType } from 'sanity'
-
-export const ARTICLE_CATEGORIES = [
-  { title: 'ARM GROUP', value: 'ARM GROUP' },
-  { title: 'ARM EXPRESS', value: 'ARM EXPRESS' },
-  { title: 'ARM HARVEST', value: 'ARM HARVEST' },
-  { title: 'ARM ESTATE', value: 'ARM ESTATE' },
-  { title: 'Innovation', value: 'Innovation' },
-]
+import { ARTICLE_CATEGORIES } from '../../lib/sanity/categories'
+import {
+  articleEditorialStatus,
+  formatArticleEditorialStatus,
+} from '../../lib/sanity/article-utils'
 
 export const articleType = defineType({
   name: 'article',
@@ -138,6 +135,18 @@ export const articleType = defineType({
       title: 'title',
       subtitle: 'category',
       media: 'coverImage',
+      publishedAt: 'publishedAt',
+    },
+    prepare({ title, subtitle, media, publishedAt }) {
+      const status = formatArticleEditorialStatus(
+        articleEditorialStatus(publishedAt),
+      )
+
+      return {
+        title,
+        subtitle: subtitle ? `${status} · ${subtitle}` : status,
+        media,
+      }
     },
   },
 })

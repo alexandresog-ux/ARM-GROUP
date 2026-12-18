@@ -2,7 +2,7 @@
 
 Audit réalisé par l'**Équipe IA d'excellence** (11 rôles) le 15 décembre 2026, puis validation et exécution.
 
-**Statut global : P0, P1, P2, P3 exécutés. P4.1 et P4.2 exécutés (bascule des pages institutionnelles avec fallback sur le contenu en dur). P4.3, P4.4 et P5 en attente.**
+**Statut global : P0, P1, P2, P3 exécutés. P4.1 et P4.2 exécutés (bascule des pages institutionnelles avec fallback sur le contenu en dur). P4.3 exécuté (tableau de bord éditorial dans le Studio). P4.4 et P5 en attente.**
 
 Chaque item indique le rôle responsable et l'état d'avancement.
 
@@ -70,7 +70,7 @@ Chaque item indique le rôle responsable et l'état d'avancement.
 |---|---------|-------------|--------|
 | P4.1 | Schémas Sanity `page` et `settings` (contenus institutionnels + coordonnées éditables) | AI Engineer / Développeur | ✅ Fait — PR #15 (`sanity/schemaTypes/`, `lib/sanity/{fetch,pages,queries,types}.ts`) |
 | P4.2 | Bascule des pages institutionnelles de l'en dur vers Sanity | Product Manager / Développeur | ✅ Fait (Lots 1+2) — `components/PageRenderer.tsx`, 6 pages avec fallback, `npm run seed:pages` |
-| P4.3 | Tableau de bord éditorial (catégories, brouillons) | Product Manager | ⏳ À faire |
+| P4.3 | Tableau de bord éditorial (catégories, brouillons) | Product Manager | ✅ Fait — `sanity/structure.ts` (vues Brouillons / Programmés / Publiés + catégories, tri `publishedAt desc`), statut en liste (`sanity/schemaTypes/article.ts`), filtres exclus du front (`lib/sanity/queries.ts`), tests `tests/sanity-structure.test.ts` |
 | P4.4 | Notification email des leads + export CRM | AI Engineer / Commercial B2B | ⏳ À faire |
 
 ---
