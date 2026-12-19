@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
+import { NewsCard } from '@/components/NewsCard'
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/Reveal'
 import { getArticlesFiltered, getArticleCategories } from '@/lib/sanity/articles'
 import { urlFor } from '@/lib/sanity/image'
@@ -141,37 +141,15 @@ export default async function Actualites({ searchParams }: ActualitesProps) {
             <StaggerGroup className="grid md:grid-cols-3 gap-6">
               {articles.map((article) => (
                 <StaggerItem key={article.slug}>
-                  <article className="border border-or/10 rounded-card overflow-hidden hover:border-or/30 transition-colors h-full flex flex-col">
-                    <div className="relative h-48 overflow-hidden">
-                      <Image
-                        src={urlFor(article.coverImage, 800)}
-                        alt={article.coverImage.alt || article.title}
-                        fill
-                        sizes="(min-width: 768px) 33vw, 100vw"
-                        className="object-cover"
-                      />
-                    </div>
-                    <div className="p-6 flex-1 flex flex-col">
-                      <span className="text-or text-xs font-bold uppercase tracking-widest block mb-2">
-                        {article.category}
-                      </span>
-                      <span className="text-grisTexte text-xs mb-3 block">
-                        {formatArticleDate(article.publishedAt)}
-                      </span>
-                      <h2 className="font-titres text-lg font-bold text-nuit mb-3 leading-tight">
-                        {article.title}
-                      </h2>
-                      <p className="text-grisTexte text-sm leading-relaxed mb-6 flex-1">
-                        {article.excerpt}
-                      </p>
-                      <Link
-                        href={`/actualites/${article.slug}`}
-                        className="text-or text-xs font-semibold flex items-center gap-1 hover:underline"
-                      >
-                        Lire la suite <ChevronRight className="w-3 h-3" />
-                      </Link>
-                    </div>
-                  </article>
+                  <NewsCard
+                    href={`/actualites/${article.slug}`}
+                    title={article.title}
+                    excerpt={article.excerpt}
+                    category={article.category}
+                    dateLabel={formatArticleDate(article.publishedAt)}
+                    imageSrc={urlFor(article.coverImage, 800)}
+                    imageAlt={article.coverImage.alt || article.title}
+                  />
                 </StaggerItem>
               ))}
             </StaggerGroup>

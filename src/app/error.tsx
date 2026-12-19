@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import Link from 'next/link'
+import { Button } from '@/components/Button'
 
 export default function Error({
   error,
@@ -28,19 +28,12 @@ export default function Error({
           l’accueil.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <button
-            type="button"
-            onClick={reset}
-            className="px-6 py-3 rounded-btn bg-nuit text-white text-sm font-semibold hover:bg-profond transition-colors focus:outline-none focus:ring-2 focus:ring-or"
-          >
+          <Button variant="dark" onClick={reset}>
             Réessayer
-          </button>
-          <Link
-            href="/"
-            className="px-6 py-3 rounded-btn border border-or text-nuit text-sm font-semibold hover:bg-or/10 transition-colors"
-          >
+          </Button>
+          <Button variant="secondary" href="/">
             Retour à l’accueil
-          </Link>
+          </Button>
         </div>
       </div>
     </section>
