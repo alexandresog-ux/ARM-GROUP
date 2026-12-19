@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { PageRenderer } from '@/components/PageRenderer'
-import { siteSettings } from '@/lib/content'
+import { siteSettings } from '@/data/content'
 import { getPageBySlug } from '@/lib/sanity/pages'
 
 export const metadata: Metadata = {

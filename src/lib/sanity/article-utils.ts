@@ -1,5 +1,5 @@
 import { CATEGORY_ORDER } from './categories'
-import type { ArticleCoverImage, ArticleSeo } from './types'
+import type { ArticleCoverImage, ArticleSeo } from '../../types/sanity'
 
 const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
   day: 'numeric',

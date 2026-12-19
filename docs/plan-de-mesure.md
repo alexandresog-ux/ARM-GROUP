@@ -29,7 +29,7 @@ Objectifs, indicateurs et instrumentation du site institutionnel.
 | `click_article` | clic « Lire la suite » | `category` |
 | `outbound_click` | clic lien externe (réseaux, Netlify…) | `url` |
 
-Implémentation : `components/Analytics.tsx` charge GA4 si `NEXT_PUBLIC_GA_ID` est défini.
+Implémentation : `src/components/Analytics.tsx` charge GA4 si `NEXT_PUBLIC_GA_ID` est défini.
 
 > ⚠️ RGPD : n'activer `NEXT_PUBLIC_GA_ID` qu'après mise en place d'un bandeau de consentement (voir `docs/a-completer.md` §7).
 

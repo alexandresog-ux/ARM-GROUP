@@ -247,11 +247,11 @@ Interface éditoriale Sanity permettant de modifier :
 
 CMS privilégié : Sanity.
 
-**Statut :** les schémas `article`, `page` et `settings` sont en place. Six pages institutionnelles (`confidentialite`, `mentions-legales`, `notre-vision`, `a-propos`, `activites`, `devenir-partenaire`) sont rendues par `components/PageRenderer.tsx` depuis Sanity, avec **repli automatique sur le contenu en dur** si le document est absent du CMS. Initialiser les documents avec `npm run seed:pages` (dry-run par défaut, `--apply` pour écrire).
+**Statut :** les schémas `article`, `page` et `settings` sont en place. Six pages institutionnelles (`confidentialite`, `mentions-legales`, `notre-vision`, `a-propos`, `activites`, `devenir-partenaire`) sont rendues par `src/components/PageRenderer.tsx` depuis Sanity, avec **repli automatique sur le contenu en dur** si le document est absent du CMS. Initialiser les documents avec `npm run seed:pages` (dry-run par défaut, `--apply` pour écrire).
 
 **Tableau de bord éditorial** (`sanity/structure.ts`, branche de gauche du Studio) :
 
-- **Articles** → *Tous les articles*, puis les vues **Brouillons** (sans `publishedAt`), **Programmés** (`publishedAt` futur, exclus du front) et **Publiés** ; ensuite une vue par catégorie (source unique `lib/sanity/categories.ts` via `ARTICLE_CATEGORIES`).
+- **Articles** → *Tous les articles*, puis les vues **Brouillons** (sans `publishedAt`), **Programmés** (`publishedAt` futur, exclus du front) et **Publiés** ; ensuite une vue par catégorie (source unique `src/lib/sanity/categories.ts` via `ARTICLE_CATEGORIES`).
 - Tri par date de publication décroissante sur toutes les vues d'articles.
 - Le statut (Brouillon / Programmé / Publié) est affiché dans la liste des articles (`sanity/schemaTypes/article.ts`).
 - **Pages institutionnelles** : liste des documents `page`.
@@ -292,7 +292,7 @@ Les versions des dépendances devront être vérifiées et stabilisées lors de 
 
 ## 7. ARCHITECTURE DES DOSSIERS
 
-Architecture cible :
+Architecture (restructuration P5.1) :
 
 ```text
 ARM-GROUP/
@@ -363,7 +363,7 @@ ARM-GROUP/
 └── ...
 ```
 
-Cette structure constitue l'architecture cible. Elle devra être adaptée proprement à la configuration réelle du projet lors de son initialisation.
+Le code applicatif vit sous `src/` (`app/`, `components/`, `lib/`, `data/`, `features/`, `types/`) ; l'alias `@/*` pointe vers `./src/*`. `sanity/`, `scripts/`, `tests/`, `tests-ct/`, `playwright/` et `public/` restent à la racine. Les dossiers `features/`, `data/` et `types/` accueillent le contenu extrait de `lib/` au fil des évolutions.
 
 ---
 
@@ -466,7 +466,7 @@ Objectifs :
 
 - Validation des données.
 - Protection anti-spam (honeypot + validation Zod côté serveur).
-- Rate limiting persistant : 5 demandes / 10 min / IP et type, sur Netlify Blobs (`lib/rate-limit.ts`).
+- Rate limiting persistant : 5 demandes / 10 min / IP et type, sur Netlify Blobs (`src/lib/rate-limit.ts`).
 - En-têtes HTTP : HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` (`next.config.js`).
 - Content-Security-Policy avec nonce et `strict-dynamic` (`middleware.ts`), bascule Report-Only via `CSP_REPORT_ONLY`.
 - Variables d'environnement.
@@ -633,7 +633,7 @@ Les modifications doivent être validées avant leur intégration dans la branch
 | Trois activités | Définies |
 | Maquettes graphiques | Validées |
 | Bibliothèque photographique | Intégrée et optimisée |
-| Architecture technique | Initialisée (Next.js 15, App Router, TypeScript strict) |
+| Architecture technique | Initialisée (Next.js 15, App Router, TypeScript strict) ; code sous `src/` (alias `@/*`) |
 | Design system | Développé (tokens, typographies, composants de base) |
 | Frontend | 13 pages implémentées |
 | Backend | API contact / partenariat / revalidate / health / export CSV des leads |

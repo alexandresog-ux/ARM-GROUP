@@ -3,7 +3,7 @@ import {
   assertApplyAllowed,
   findBlockingArticleIds,
   parseArgs,
-} from '@/scripts/migrate-articles-to-sanity'
+} from '../scripts/migrate-articles-to-sanity'
 
 describe('migration des articles — garde-fou', () => {
   it('identifie uniquement les documents article-*', () => {

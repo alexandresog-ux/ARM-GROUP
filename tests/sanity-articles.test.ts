@@ -3,7 +3,7 @@ import { getArticles, getArticlesFiltered } from '@/lib/sanity/articles'
 import { client } from '@/lib/sanity/client'
 import * as queries from '@/lib/sanity/queries'
 import { ARTICLE_CATEGORIES, CATEGORY_ORDER } from '@/lib/sanity/categories'
-import { articles as fallbackArticles } from '@/lib/content'
+import { articles as fallbackArticles } from '@/data/content'
 import {
   articleBySlugQuery,
   articleCategoriesQuery,
@@ -23,7 +23,7 @@ import {
   sortArticleCategories,
   toArticleDate,
 } from '@/lib/sanity/article-utils'
-import type { ArticleCoverImage, ArticleSeo } from '@/lib/sanity/types'
+import type { ArticleCoverImage, ArticleSeo } from '@/types/sanity'
 
 vi.mock('next/cache', () => ({
   unstable_cache: (fn: unknown) => fn,

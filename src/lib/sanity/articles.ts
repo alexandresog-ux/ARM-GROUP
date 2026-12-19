@@ -11,7 +11,7 @@ import {
   latestArticlesQuery,
   sitemapArticlesQuery,
 } from './queries'
-import type { ArticleListItem, SanityArticle } from './types'
+import type { ArticleListItem, SanityArticle } from '../../types/sanity'
 import { formatSanityError, sortArticleCategories } from './article-utils'
 import {
   PER_PAGE,
@@ -19,7 +19,7 @@ import {
   clampPage,
   resolveCategory,
   type ListParams,
-} from '../actualites/params'
+} from '../../features/actualites/params'
 
 async function fetchSanity<T>(
   query: string,

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { basename, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import type { Article } from '../lib/content'
+import type { Article } from '../src/data/content'
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const PUBLIC_DIR = resolve(ROOT, 'public')
@@ -136,7 +136,7 @@ function loadEnvFile(filePath: string): void {
 }
 
 async function loadArticles(): Promise<Article[]> {
-  const moduleUrl = pathToFileURL(resolve(ROOT, 'lib/content.ts')).href
+  const moduleUrl = pathToFileURL(resolve(ROOT, 'src/data/content.ts')).href
   const contentModule = (await import(moduleUrl)) as { articles: Article[] }
   return contentModule.articles
 }
@@ -216,7 +216,7 @@ function printHelp(): void {
 function printHeader(total: number): void {
   console.log('ARM GROUP — migration des articles vers Sanity')
   console.log('Mode : DRY-RUN (aucune écriture dans Sanity)')
-  console.log('Source : lib/content.ts')
+  console.log('Source : src/data/content.ts')
   console.log(`Articles : ${total}`)
 }
 
@@ -398,7 +398,7 @@ async function main(): Promise<void> {
   const slugs = new Set(articles.map((article) => article.slug))
 
   if (slugs.size !== articles.length) {
-    throw new Error('Slugs dupliqués dans lib/content.ts.')
+    throw new Error('Slugs dupliqués dans src/data/content.ts.')
   }
 
   for (const article of articles) {

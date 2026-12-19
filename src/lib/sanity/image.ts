@@ -1,5 +1,5 @@
 import { createImageUrlBuilder } from '@sanity/image-url'
-import type { ArticleCoverImage } from './types'
+import type { ArticleCoverImage } from '../../types/sanity'
 import { client } from './client'
 
 const builder = createImageUrlBuilder(client)

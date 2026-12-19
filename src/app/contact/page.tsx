@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { InquiryForm } from '@/components/InquiryForm'
 import { Mail, Phone, MapPin } from 'lucide-react'
-import { siteSettings } from '@/lib/content'
+import { siteSettings } from '@/data/content'
 
 export const metadata: Metadata = {
   title: 'Contact',

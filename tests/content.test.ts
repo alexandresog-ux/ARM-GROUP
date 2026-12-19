@@ -4,7 +4,7 @@ import {
   articles,
   getArticleBySlug,
   getArticles,
-} from '@/lib/content'
+} from '@/data/content'
 
 describe('contenu éditorial', () => {
   it('expose des articles aux slugs uniques et aux dates valides', () => {

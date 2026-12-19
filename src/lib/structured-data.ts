@@ -1,5 +1,5 @@
-import type { Article } from './content'
-import { siteSettings } from './content'
+import type { Article } from '../data/content'
+import { siteSettings } from '../data/content'
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://armgroup.com'
 

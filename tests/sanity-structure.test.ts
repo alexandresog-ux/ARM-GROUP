@@ -6,7 +6,7 @@ import {
   ARTICLE_STATUS_LABELS,
   ARTICLE_STATUS_ORDER,
   categoryFilter,
-} from '@/sanity/structure'
+} from '../sanity/structure'
 import { ARTICLE_CATEGORIES } from '@/lib/sanity/categories'
 
 interface FakeNode {

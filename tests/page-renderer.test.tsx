@@ -2,7 +2,7 @@ import React from 'react'
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { PageRenderer } from '@/components/PageRenderer'
-import type { PageSectionFull, SanityPage } from '@/lib/sanity/types'
+import type { PageSectionFull, SanityPage } from '@/types/sanity'
 
 function section(overrides: Partial<PageSectionFull> = {}): PageSectionFull {
   return {

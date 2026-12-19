@@ -1,9 +1,9 @@
 import { defineField, defineType } from 'sanity'
-import { ARTICLE_CATEGORIES } from '../../lib/sanity/categories'
+import { ARTICLE_CATEGORIES } from '../../src/lib/sanity/categories'
 import {
   articleEditorialStatus,
   formatArticleEditorialStatus,
-} from '../../lib/sanity/article-utils'
+} from '../../src/lib/sanity/article-utils'
 
 export const articleType = defineType({
   name: 'article',
