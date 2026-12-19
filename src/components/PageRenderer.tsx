@@ -21,7 +21,7 @@ import {
 import { ActivityCard } from './ActivityCard'
 import { Button } from './Button'
 import { HeroImage } from './HeroImage'
-import { siteSettings } from '@/lib/content'
+import { siteSettings } from '@/data/content'
 import { urlFor } from '@/lib/sanity/image'
 import type {
   PageHero,
@@ -29,7 +29,7 @@ import type {
   PageImage,
   PageSectionFull,
   SanityPage,
-} from '@/lib/sanity/types'
+} from '@/types/sanity'
 
 const ICONS: Record<PageIcon, typeof Building> = {
   Building,

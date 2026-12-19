@@ -6,7 +6,7 @@ import {
   hasActiveFilters,
   parseListParams,
   resolveCategory,
-} from '@/lib/actualites/params'
+} from '@/features/actualites/params'
 
 describe('parseListParams', () => {
   it('retourne des valeurs vides et la page 1 par défaut', () => {

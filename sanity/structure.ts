@@ -1,5 +1,5 @@
 import type { StructureBuilder } from 'sanity/structure'
-import { ARTICLE_CATEGORIES } from '../lib/sanity/categories'
+import { ARTICLE_CATEGORIES } from '../src/lib/sanity/categories'
 
 export const ARTICLE_STATUS_FILTERS = {
   brouillon: '!defined(publishedAt)',

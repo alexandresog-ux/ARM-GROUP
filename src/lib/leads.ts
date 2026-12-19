@@ -1,5 +1,5 @@
 import { createClient } from 'next-sanity'
-import { apiVersion, projectId } from '@/sanity/env'
+import { apiVersion, projectId } from '../../sanity/env'
 
 export type LeadKind = 'contact' | 'partenariat'
 

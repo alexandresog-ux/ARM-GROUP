@@ -10,7 +10,7 @@ import {
   parseListParams,
   type ListParams,
   type SearchParamsInput,
-} from '@/lib/actualites/params'
+} from '@/features/actualites/params'
 import { Newspaper, Search, ChevronRight, ChevronLeft, X } from 'lucide-react'
 
 interface ActualitesProps {

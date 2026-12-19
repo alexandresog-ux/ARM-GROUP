@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { Mail, Phone, MapPin } from 'lucide-react'
-import { siteSettings } from '@/lib/content'
+import { siteSettings } from '@/data/content'
 
 function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
   return (

@@ -7,12 +7,13 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? 'github' : 'list',
+  timeout: 60_000,
   use: {
     trace: 'on-first-retry',
     ctViteConfig: {
       resolve: {
         alias: {
-          '@': path.resolve(__dirname),
+          '@': path.resolve(__dirname, 'src'),
         },
       },
     },

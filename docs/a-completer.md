@@ -10,11 +10,11 @@
 
 | # | Élément | Où c'est branché | Statut |
 |---|---------|------------------|--------|
-| 1 | Numéro de téléphone officiel | `lib/content.ts` → `siteSettings.phone` (actuellement `''`, masqué automatiquement dans le footer et les mentions légales) | À renseigner |
-| 2 | Forme juridique de l'éditeur | `app/mentions-legales/page.tsx` | À renseigner |
-| 3 | Directeur de la publication (nom + fonction) | `app/mentions-legales/page.tsx` | À renseigner |
+| 1 | Numéro de téléphone officiel | `src/data/content.ts` → `siteSettings.phone` (actuellement `''`, masqué automatiquement dans le footer et les mentions légales) | À renseigner |
+| 2 | Forme juridique de l'éditeur | `src/app/mentions-legales/page.tsx` | À renseigner |
+| 3 | Directeur de la publication (nom + fonction) | `src/app/mentions-legales/page.tsx` | À renseigner |
 | 4 | Comptes réseaux sociaux (LinkedIn, X, Instagram) | variables `NEXT_PUBLIC_LINKEDIN_URL`, `NEXT_PUBLIC_X_URL`, `NEXT_PUBLIC_INSTAGRAM_URL` — les icônes sont masquées tant que les variables sont vides | À renseigner |
-| 5 | Emails du groupe (`contact@`, `partenariat@`) | `lib/content.ts` — à confirmer qu'ils existent réellement | À confirmer |
+| 5 | Emails du groupe (`contact@`, `partenariat@`) | `src/data/content.ts` — à confirmer qu'ils existent réellement | À confirmer |
 
 ## 2. ARM EXPRESS
 
@@ -22,8 +22,8 @@
 |---|---------|------------------|--------|
 | 6 | URL Google Play | `NEXT_PUBLIC_ARM_EXPRESS_ANDROID_URL` | À renseigner après publication de l'app |
 | 7 | URL de l'APK | `NEXT_PUBLIC_ARM_EXPRESS_APK_URL` | À renseigner |
-| 8 | QR code de téléchargement | `app/activites/arm-express/page.tsx` — aujourd'hui un texte de remplacement | À fournir (image) |
-| 9 | Photo officielle de l'application | la section « application » utilise une photo Unsplash générique (`app/activites/arm-express/page.tsx`) | À remplacer par une capture officielle |
+| 8 | QR code de téléchargement | `src/app/activites/arm-express/page.tsx` — aujourd'hui un texte de remplacement | À fournir (image) |
+| 9 | Photo officielle de l'application | la section « application » utilise une photo Unsplash générique (`src/app/activites/arm-express/page.tsx`) | À remplacer par une capture officielle |
 
 ## 3. Email transactionnel (ReSend)
 
@@ -49,8 +49,8 @@
 
 | # | Élément | Détail | Statut |
 |---|---------|--------|--------|
-| 18 | Schémas `page` et `settings` | prévus au §5.8 du cahier des charges (contenus institutionnels et coordonnées éditables) — schémas `article`, `page` et `settings` implémentés (`sanity/schemaTypes/`) | ✅ Fait (schémas) — requêtes et lecteurs livrés (`lib/sanity/pages.ts`) |
-| 19 | Édition des pages institutionnelles | 6 pages basculées vers Sanity (`confidentialite`, `mentions-legales`, `notre-vision`, `a-propos`, `activites`, `devenir-partenaire`) via `components/PageRenderer.tsx` avec **fallback sur le contenu en dur** si le document est absent ; seed `npm run seed:pages` (dry-run par défaut, `--apply` pour écrire) | ✅ Fait — à appliquer avec `SANITY_API_WRITE_TOKEN` |
+| 18 | Schémas `page` et `settings` | prévus au §5.8 du cahier des charges (contenus institutionnels et coordonnées éditables) — schémas `article`, `page` et `settings` implémentés (`sanity/schemaTypes/`) | ✅ Fait (schémas) — requêtes et lecteurs livrés (`src/lib/sanity/pages.ts`) |
+| 19 | Édition des pages institutionnelles | 6 pages basculées vers Sanity (`confidentialite`, `mentions-legales`, `notre-vision`, `a-propos`, `activites`, `devenir-partenaire`) via `src/components/PageRenderer.tsx` avec **fallback sur le contenu en dur** si le document est absent ; seed `npm run seed:pages` (dry-run par défaut, `--apply` pour écrire) | ✅ Fait — à appliquer avec `SANITY_API_WRITE_TOKEN` |
 | 20 | Compteurs de migration d'articles | `npm run migrate:articles` — à exécuter une fois avec `SANITY_API_WRITE_TOKEN` si pas déjà fait | À vérifier |
 
 ## 6. Architecture et structure (écart au README §7)
@@ -60,13 +60,13 @@
 | 21 | Déplacer le code sous `src/` et créer `features/`, `data/`, `types/` | Reporté — refonte lourde, à planifier (phase P5) |
 | 22 | Composant `Logo` officiel (fichier image) | Le logo est aujourd'hui du texte stylé (`Header`, `Footer`). Fournir le fichier logo original |
 | 23 | Dossier `public/assets/{images,logos,icons}` par entité | Reporté — les images sont dans `public/images` (structure plate) |
-| 24 | Favicon : `app/icon.svg` est un mark provisoire | Remplacer par le logo officiel |
+| 24 | Favicon : `src/app/icon.svg` est un mark provisoire | Remplacer par le logo officiel |
 
 ## 7. Sécurité et robustesse
 
 | # | Élément | Statut |
 |---|--------|--------|
-| 25 | Rate limiting persistant | ✅ Fait — `lib/rate-limit.ts` sur Netlify Blobs (store `rate-limit`, cohérence forte, repli mémoire en dev) ; à vérifier en production (6ᵉ requête en `429`) |
+| 25 | Rate limiting persistant | ✅ Fait — `src/lib/rate-limit.ts` sur Netlify Blobs (store `rate-limit`, cohérence forte, repli mémoire en dev) ; à vérifier en production (6ᵉ requête en `429`) |
 | 26 | Content-Security-Policy | ✅ Fait — CSP avec nonce + `strict-dynamic` dans `middleware.ts` (depuis P3), bascule Report-Only via `CSP_REPORT_ONLY` ; test `tests/security-headers.test.ts` |
 | 27 | `npm audit` | 26 vulnérations (19 modérées, 7 hautes) : corrigeables **uniquement** par `sanity` 4→7 et `next-sanity` 11→13 (majeures) → décision à valider (`docs/exploitation.md` §4) |
 | 28 | Tests E2E (Playwright) | Non installés — à ajouter pour les parcours contact et actualités |

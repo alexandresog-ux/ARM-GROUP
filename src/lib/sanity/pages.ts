@@ -1,7 +1,7 @@
 import { cache } from 'react'
 import { fetchSanity } from './fetch'
 import { pageBySlugQuery, pageSlugsQuery, settingsQuery } from './queries'
-import type { SanityPage, SanitySettings } from './types'
+import type { SanityPage, SanitySettings } from '../../types/sanity'
 
 export const getSettings = cache(
   async (): Promise<SanitySettings | null> => {

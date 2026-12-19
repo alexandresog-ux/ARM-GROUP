@@ -6,7 +6,7 @@ import {
   pageSlugsQuery,
   settingsQuery,
 } from '@/lib/sanity/queries'
-import { schemaTypes } from '@/sanity/schemaTypes'
+import { schemaTypes } from '../sanity/schemaTypes'
 
 vi.mock('next/cache', () => ({
   unstable_cache: (fn: unknown) => fn,
