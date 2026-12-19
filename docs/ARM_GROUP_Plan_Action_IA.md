@@ -2,7 +2,7 @@
 
 Audit réalisé par l'**Équipe IA d'excellence** (11 rôles) le 15 décembre 2026, puis validation et exécution.
 
-**Statut global : P0, P1, P2, P3 exécutés. P4.1 à P4.4 exécutés (bascule des pages institutionnelles, tableau de bord éditorial, leads + export CSV). P5 partiellement exécuté : P5.1 (restructuration `src/`), P5.4 (harnais Playwright), P5.5 (CSP à nonces) et P5.6 (heroes en `next/image`) livrés ; rate limit persistant (Netlify Blobs) et audit de dépendances traités. Reste P5.2 (bloqué : logo officiel à fournir) et P5.3 (design system complet).**
+**Statut global : P0, P1, P2, P3 exécutés. P4.1 à P4.4 exécutés (bascule des pages institutionnelles, tableau de bord éditorial, leads + export CSV). P5 exécuté sur P5.1, P5.3, P5.4, P5.5 et P5.6 ; rate limit persistant (Netlify Blobs) et audit de dépendances traités. Reste P5.2 (bloqué : logo officiel à fournir).**
 
 Chaque item indique le rôle responsable et l'état d'avancement.
 
@@ -75,13 +75,13 @@ Chaque item indique le rôle responsable et l'état d'avancement.
 
 ---
 
-## P5 — Architecture long terme (P5.1, P5.4, P5.5, P5.6 exécutés)
+## P5 — Architecture long terme (P5.1, P5.3, P5.4, P5.5, P5.6 exécutés)
 
 | # | Élément | Responsable | Statut |
 |---|---------|-------------|--------|
 | P5.1 | Restructuration `src/`, `features/`, `data/`, `types/` | Architecte Solution | ✅ Fait — `src/{app,components,lib}` + `src/data/content.ts` + `src/features/actualites/` + `src/types/sanity.ts` ; alias `@/*` → `./src/*` (tsconfig, vitest, Playwright), Tailwind `content` et imports `sanity/`/`scripts/` ajustés |
 | P5.2 | Composant `Logo` officiel + dossier `public/assets/` par entité | UX/UI | ⏳ Nécessite le fichier logo |
-| P5.3 | Design system complet (boutons, cards, grilles) | UX/UI | ⏳ Tokens Harvest/Estate déjà ajoutés au `tailwind.config.ts` |
+| P5.3 | Design system complet (boutons, cards, grilles) | UX/UI | ✅ Fait — composants `Card` et `NewsCard`, variante `dark` de `Button`, CSS mort retiré, section « Design system » du README ; tokens Harvest/Estate déjà dans `tailwind.config.ts` |
 | P5.4 | Harnais Playwright + tests de composants | Développeur / Qualité | ✅ Fait — `playwright.config.ts`, `playwright/index.html`, 3 specs / 10 tests dans `tests-ct/`, script `npm run test:ct`, job CI `component-tests` |
 | P5.5 | CSP avec nonces | Cybersécurité | ✅ Fait — `middleware.ts` (nonce + `strict-dynamic`, Report-Only via `CSP_REPORT_ONLY`), test `tests/security-headers.test.ts` |
 | P5.6 | Passer heroes en `next/image` (reprise P1.2) | Développeur | ✅ Fait — `src/components/HeroImage.tsx` (next/image + `priority`), un seul LCP prioritaire par page |
@@ -90,14 +90,14 @@ Chaque item indique le rôle responsable et l'état d'avancement.
 
 ## Reste à faire (action humaine)
 
-1. **Committer et merger** la branche `feat/p1-6-actualites-filtres` (travail de la session précédente + corrections de cette session).
+1. **Fournir le logo officiel** (fichier vectoriel) pour débloquer **P5.2** : composant `Logo`, dossier `public/assets/` par entité et favicon définitif.
 2. Renseigner les éléments de `docs/a-completer.md` (téléphone, mentions légales, liens Android, emails ReSend, GA4, Search Console).
 3. Exécuter `npm audit` et traiter les vulnérabilités signalées.
-4. Planifier P4 (CMS) et P5 (architecture).
 
-### Vérifications de cette session
+### Vérifications (dernière session)
 
 - `npm run lint` ✅
 - `npm run typecheck` ✅
-- `npm test` ✅ — 67 tests, 9 fichiers
-- `npm run build` ✅ — 0 erreur, 27 pages générées
+- `npm test` ✅ — 137 tests, 17 fichiers
+- `npm run test:ct` ✅ — 11 tests de composants Playwright
+- `npm run build` ✅ — 0 erreur, 28 pages générées

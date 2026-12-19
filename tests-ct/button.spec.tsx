@@ -32,3 +32,9 @@ test('affiche la flèche quand arrow est actif', async ({ mount }) => {
   const component = await mount(<Button arrow>Continuer</Button>)
   await expect(component.locator('svg')).toHaveCount(1)
 })
+
+test('applique la variante sombre (btn-dark)', async ({ mount }) => {
+  const component = await mount(<Button variant="dark">Réessayer</Button>)
+  await expect(component).toHaveClass(/btn-dark/)
+  await expect(component).not.toHaveClass(/btn-primary/)
+})

@@ -443,6 +443,29 @@ Prévoir :
 
 La fluidité ne doit jamais compromettre les performances.
 
+### Design system
+
+**Tokens** (`tailwind.config.ts`) :
+
+- Couleurs : `nuit`, `profond`, `or`, `orLumineux`, `bleuLumineux`, `grisTexte`, `grisFonce`, `grisClair`, `blanc`, plus les identités `harvest.*` et `estate.*`.
+- Typographies : `font-titres` (Manrope), `font-corps` (Inter).
+- Rayons : `rounded-btn` (8 px), `rounded-card` (12 px).
+- Animations : `fade-up`, `fade-in` ; `prefers-reduced-motion` neutralise animations et transitions (`src/app/globals.css`).
+
+**Classes utilitaires** (`src/app/globals.css`) : `container-max` (largeur max + padding), `section-padding` (respiration des sections), `text-gradient`, et les variantes de bouton `btn-primary`, `btn-secondary`, `btn-dark`, `btn-text`.
+
+**Composants** (`src/components/`) :
+
+| Composant | Rôle |
+|---|---|
+| `Button` | CTA unique — variantes `primary`, `secondary`, `dark`, `text` ; rendu `<a>` si `href`, flèche via `arrow` |
+| `Card` | Base de carte — `rounded-card`, bordure `or/10`, fond blanc, élément sémantique configurable (`as`) |
+| `NewsCard` | Carte d’article (image, catégorie, date, extrait, lien « Lire la suite »), utilisée par `/actualites` |
+| `ActivityCard` | Carte d’activité (image, tagline, accent) |
+| `Reveal`, `StaggerGroup`, `StaggerItem` | Apparitions au scroll (Framer Motion) |
+
+**Grilles** : `container-max` + `grid md:grid-cols-3 gap-6` pour les cartes, `section-padding` pour l’espacement vertical. Les CTA passent toujours par `Button` — jamais de classes `px-6 py-3 rounded-btn` en dur dans les pages.
+
 ---
 
 ## 10. SEO ET PERFORMANCE
@@ -640,7 +663,7 @@ Les modifications doivent être validées avant leur intégration dans la branch
 | CMS | Sanity : schémas `article`, `page`, `settings` ; 6 pages institutionnelles basculées (repli sur l'en dur) ; tableau de bord éditorial dans `/studio` |
 | Leads | Notification email + stockage dataset privé + export CSV (`docs/exploitation.md` §6) |
 | Sécurité | En-têtes HTTP, CSP à nonces, rate limit sur Netlify Blobs (`docs/exploitation.md` §7) |
-| Tests | 16 fichiers Vitest — 132 tests + 10 tests de composants Playwright `tests-ct/` (lint, typecheck, tests, build, tests de composants en CI) |
+| Tests | 17 fichiers Vitest — 137 tests + 11 tests de composants Playwright `tests-ct/` (lint, typecheck, tests, build, tests de composants en CI) |
 | Déploiement | Netlify configuré (`netlify.toml`), CI GitHub Actions active |
 | Points restants | `docs/a-completer.md` |
 

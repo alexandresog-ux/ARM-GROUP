@@ -3,7 +3,7 @@
 import { ArrowRight } from 'lucide-react'
 
 interface ButtonProps {
-  variant?: 'primary' | 'secondary' | 'text'
+  variant?: 'primary' | 'secondary' | 'dark' | 'text'
   children: React.ReactNode
   href?: string
   className?: string
@@ -27,6 +27,7 @@ export function Button({
   const variants: Record<string, string> = {
     primary: 'btn-primary',
     secondary: 'btn-secondary',
+    dark: 'btn-dark',
     text: 'btn-text',
   }
 
